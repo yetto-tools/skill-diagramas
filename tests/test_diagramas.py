@@ -1,0 +1,96 @@
+"""Pruebas de datos y de generacion. Solo biblioteca estandar:  python -m unittest discover -s tests -v"""
+import os
+import sys
+import tempfile
+import unittest
+import xml.dom.minidom
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(RAIZ, "skills", "diagramas-pictoricos", "scripts"))
+
+from diagramas import datos as D  # noqa: E402
+from diagramas import ejemplos, pinout  # noqa: E402
+
+
+class Datos(unittest.TestCase):
+    def test_hay_las_diez_placas_y_son_coherentes(self):
+        ids = D.catalogo()
+        self.assertEqual(len(ids), 10, ids)
+        for i in ids:
+            self.assertEqual(D.validar(D.cargar(i)), [], i)
+
+    def test_cada_dato_cita_su_fuente(self):
+        for i in D.catalogo():
+            d = D.cargar(i)
+            self.assertTrue(d["fuentes"], i)
+            self.assertIn(d["verificado"], ("completo", "parcial"), i)
+
+    def test_numero_de_pines(self):
+        esperado = {"pic16f887": 40, "pic16f876a": 28, "pic16f628a": 18, "pic12f675": 8, "picaxe-08m2": 8, "picaxe-14m2": 14, "picaxe-20m2": 20,
+                    "rp2040-pico": 40, "esp32-devkitc-v4": 38, "esp8266-nodemcu-v1": 30}
+        for i, n in esperado.items():
+            self.assertEqual(len(D.cargar(i)["pines"]), n, i)
+
+    def test_los_dip_alimentan_por_pines_conocidos(self):
+        # DS40001291H p.7, DS41190G p.4 y los diagramas oficiales de PICAXE
+        casos = {"pic16f887": ({11, 32}, {12, 31}), "pic12f675": ({1}, {8}), "picaxe-08m2": ({1}, {8}), "picaxe-14m2": ({1}, {14}), "picaxe-20m2": ({1}, {20})}
+        for i, (vdd, vss) in casos.items():
+            d = D.cargar(i)
+            self.assertEqual({p["n"] for p in d["pines"] if p["tipo"] == "power"}, vdd, i)
+            self.assertEqual({p["n"] for p in d["pines"] if p["tipo"] == "gnd"} & vss, vss, i)
+
+    def test_valores_verificados_a_mano_contra_la_fuente(self):
+        pic = D.cargar("pic16f887")
+        self.assertEqual(D.pin(pic, 19)["nombre"], "RD0")
+        self.assertEqual(D.pin(pic, 25)["nombre"], "RC6")
+        self.assertIn("TX", D.pin(pic, 25)["funciones"])
+        p20 = D.cargar("picaxe-20m2")
+        self.assertEqual(D.pin(p20, 4)["nombre"], "C.6")
+        self.assertTrue(D.pin(p20, 4).get("entrada"))      # «(In) C.6»: solo entrada
+        self.assertEqual(D.pin(D.cargar("picaxe-08m2"), 2)["nombre"], "C.5")
+        pico = D.cargar("rp2040-pico")
+        self.assertEqual(D.pin(pico, 40)["nombre"], "VBUS")
+        self.assertEqual(D.pin(pico, 39)["nombre"], "VSYS")
+        self.assertEqual(D.pin(pico, 36)["nombre"], "3V3(OUT)")
+        self.assertEqual(D.pin(pico, 20)["nombre"], "GP15")
+        self.assertIn("ADC0", D.pin(pico, "GP26")["funciones"])
+        self.assertFalse(pico["tolerante_5v"])
+        esp = D.cargar("esp32-devkitc-v4")
+        for nombre in ("VP", "VN", "IO34", "IO35"):
+            self.assertTrue(D.pin(esp, nombre).get("entrada"), nombre)
+        self.assertEqual(sum(1 for p in esp["pines"] if p["lado"] == "izq"), 19)
+        self.assertEqual(sum(1 for p in esp["pines"] if p["lado"] == "der"), 19)
+        self.assertIn("GPIO5", D.pin(D.cargar("esp8266-nodemcu-v1"), "D1")["funciones"])
+        self.assertIn("GPIO16", D.pin(D.cargar("esp8266-nodemcu-v1"), "D0")["funciones"])
+
+    def test_posicion_dip(self):
+        d = D.cargar("pic16f887")
+        self.assertEqual(D.posicion(d, D.pin(d, 1)), ("izq", 0))
+        self.assertEqual(D.posicion(d, D.pin(d, 20)), ("izq", 19))
+        self.assertEqual(D.posicion(d, D.pin(d, 21)), ("der", 19))   # abajo a la derecha
+        self.assertEqual(D.posicion(d, D.pin(d, 40)), ("der", 0))    # arriba a la derecha
+
+
+class Generacion(unittest.TestCase):
+    def _xml(self, ruta):
+        doc = xml.dom.minidom.parse(ruta)                             # SVG bien formado
+        self.assertTrue(doc.getElementsByTagName("title"))           # accesibilidad
+        self.assertTrue(doc.getElementsByTagName("desc"))
+        return " ".join(" ".join(n.firstChild.data.split()) for n in doc.getElementsByTagName("text") if n.firstChild)
+
+    def test_pinouts(self):
+        with tempfile.TemporaryDirectory() as t:
+            for i in D.catalogo():
+                self._xml(pinout.pinout(D.cargar(i), t))
+
+    def test_ejemplos_de_montaje(self):
+        with tempfile.TemporaryDirectory() as t:
+            rutas = ejemplos.generar("todos", t)
+            self.assertEqual(len(rutas), 6)
+            for r in rutas:
+                texto = self._xml(r)
+                self.assertIn("sin armar ni medir", texto)           # honestidad: son propuestas
+
+
+if __name__ == "__main__":
+    unittest.main()

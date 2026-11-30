@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 964" width="1210" height="964" role="img" aria-labelledby="t d">
+<title id="t">Pinout Raspberry Pi Pico</title><desc id="d">Patillaje de Raspberry Pi Pico (Pico (40 pines, USB arriba)) con el tipo y las funciones de cada pata</desc>
+<defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#f1f5f9"/>
+<text x="24.0" y="36.0" font-size="22" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Raspberry Pi Pico — pinout</text>
+<text x="24.0" y="60.0" font-size="13.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pico (40 pines, USB arriba) · alimentación USB 5 V (VBUS) o VSYS · lógica 3,3 V · NO tolera 5 V</text>
+<text x="24.0" y="80.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. datos verificados con fuentes oficiales.</text>
+<rect x="24.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#dc2626" stroke="none" stroke-width="0" />
+<text x="48.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >alimentación</text>
+<rect x="150.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="174.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >tierra</text>
+<rect x="234.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#e08600" stroke="none" stroke-width="0" />
+<text x="258.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >reset / MCLR</text>
+<rect x="360.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#475569" stroke="none" stroke-width="0" />
+<text x="384.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >E/S</text>
+<rect x="423.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#0f766e" stroke="none" stroke-width="0" />
+<text x="447.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >analógico / especial</text>
+<rect x="605.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#9ca3af" stroke="none" stroke-width="0" />
+<text x="629.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >flash interna: no usar</text>
+<rect x="801.0" y="96.0" width="18.0" height="14.0" rx="7" fill="#cbd5e1" stroke="none" stroke-width="0" />
+<text x="825.0" y="108.0" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >reservado</text>
+<rect x="12.0" y="128.0" width="1186.0" height="592.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<rect x="520.0" y="150.0" width="170.0" height="548.0" rx="10" fill="#1f8a4c" stroke="#14532d" stroke-width="2" />
+<rect x="583.0" y="146.0" width="44.0" height="26.0" rx="3" fill="url(#metal)" stroke="#6b7280" stroke-width="1.2" />
+<rect x="590.0" y="154.0" width="30.0" height="12.0" rx="2" fill="#111827" stroke="#374151" stroke-width="1" />
+<text x="605.0" y="167.0" font-size="8.5" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >micro-USB</text>
+<rect x="543.0" y="188.0" width="22.0" height="16.0" rx="3" fill="#475569" stroke="#0f172a" stroke-width="1" />
+<circle cx="554.0" cy="196.0" r="5" fill="#f8fafc" stroke="#6b7280" stroke-width="1"/>
+<text x="554.0" y="218.0" font-size="9" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >BOOTSEL</text>
+<rect x="583.0" y="394.0" width="44.0" height="44.0" rx="3" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+<text x="605.0" y="420.0" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >RP2040</text>
+<circle cx="591.0" cy="684.0" r="3" fill="url(#oro)" stroke="none" stroke-width="1"/>
+<circle cx="605.0" cy="684.0" r="3" fill="url(#oro)" stroke="none" stroke-width="1"/>
+<circle cx="619.0" cy="684.0" r="3" fill="url(#oro)" stroke="none" stroke-width="1"/>
+<text x="605.0" y="672.0" font-size="8.5" fill="#bbf7d0" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SWD</text>
+<text x="605.0" y="324.0" font-size="11" fill="#f0fdf4" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Raspberry Pi Pico</text>
+<circle cx="529.0" cy="225.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="225.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="247.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="247.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="269.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="269.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="291.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="291.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="313.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="313.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="335.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="335.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="357.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="357.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="379.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="379.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="401.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="401.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="423.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="423.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="445.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="445.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="467.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="467.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="489.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="489.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="511.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="511.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="533.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="533.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="555.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="555.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="577.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="577.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="599.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="599.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="621.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="621.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="529.0" cy="643.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="529.0" cy="643.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="643.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="643.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="621.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="621.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="599.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="599.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="577.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="577.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="555.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="555.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="533.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="533.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="511.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="511.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="489.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="489.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="467.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="467.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="445.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="445.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="423.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="423.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="401.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="401.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="379.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="379.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="357.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="357.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="335.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="335.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="313.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="313.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="291.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="291.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="269.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="269.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="247.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="247.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<circle cx="681.0" cy="225.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
+<circle cx="681.0" cy="225.0" r="1.8" fill="#1f8a4c" stroke="none" stroke-width="1"/>
+<rect x="420.0" y="216.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="229.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >1 GP0</text>
+<rect x="420.0" y="238.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="251.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2 GP1</text>
+<rect x="420.0" y="260.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="468.0" y="273.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3 GND</text>
+<rect x="420.0" y="282.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="295.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >4 GP2</text>
+<rect x="420.0" y="304.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="317.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >5 GP3</text>
+<rect x="420.0" y="326.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="339.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >6 GP4</text>
+<rect x="420.0" y="348.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="361.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >7 GP5</text>
+<rect x="420.0" y="370.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="468.0" y="383.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >8 GND</text>
+<rect x="420.0" y="392.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="405.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >9 GP6</text>
+<rect x="420.0" y="414.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="427.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >10 GP7</text>
+<rect x="420.0" y="436.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="449.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >11 GP8</text>
+<rect x="420.0" y="458.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="471.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >12 GP9</text>
+<rect x="420.0" y="480.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="468.0" y="493.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >13 GND</text>
+<rect x="420.0" y="502.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="515.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >14 GP10</text>
+<rect x="420.0" y="524.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="537.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >15 GP11</text>
+<rect x="420.0" y="546.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="559.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >16 GP12</text>
+<rect x="420.0" y="568.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="581.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >17 GP13</text>
+<rect x="420.0" y="590.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="468.0" y="603.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >18 GND</text>
+<rect x="420.0" y="612.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="625.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >19 GP14</text>
+<rect x="420.0" y="634.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="468.0" y="647.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >20 GP15</text>
+<rect x="694.0" y="634.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="647.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >21 GP16</text>
+<rect x="694.0" y="612.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="625.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >22 GP17</text>
+<rect x="694.0" y="590.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="742.0" y="603.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >23 GND</text>
+<rect x="694.0" y="568.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="581.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >24 GP18</text>
+<rect x="694.0" y="546.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="559.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >25 GP19</text>
+<rect x="694.0" y="524.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="537.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >26 GP20</text>
+<rect x="694.0" y="502.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="515.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >27 GP21</text>
+<rect x="694.0" y="480.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="742.0" y="493.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >28 GND</text>
+<rect x="694.0" y="458.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="471.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >29 GP22</text>
+<rect x="694.0" y="436.0" width="96.0" height="18.0" rx="9" fill="#e08600" stroke="none" stroke-width="0" />
+<text x="742.0" y="449.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >30 RUN</text>
+<rect x="694.0" y="414.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="427.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >31 GP26</text>
+<rect x="694.0" y="392.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="405.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >32 GP27</text>
+<rect x="694.0" y="370.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="742.0" y="383.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >33 AGND</text>
+<rect x="694.0" y="348.0" width="96.0" height="18.0" rx="9" fill="#475569" stroke="none" stroke-width="0" />
+<text x="742.0" y="361.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >34 GP28</text>
+<rect x="694.0" y="326.0" width="96.0" height="18.0" rx="9" fill="#0f766e" stroke="none" stroke-width="0" />
+<text x="742.0" y="339.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >35 ADC_VREF</text>
+<rect x="694.0" y="304.0" width="96.0" height="18.0" rx="9" fill="#dc2626" stroke="none" stroke-width="0" />
+<text x="742.0" y="317.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >36 3V3(OUT)</text>
+<rect x="694.0" y="282.0" width="96.0" height="18.0" rx="9" fill="#e08600" stroke="none" stroke-width="0" />
+<text x="742.0" y="295.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >37 3V3_EN</text>
+<rect x="694.0" y="260.0" width="96.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="742.0" y="273.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >38 GND</text>
+<rect x="694.0" y="238.0" width="96.0" height="18.0" rx="9" fill="#dc2626" stroke="none" stroke-width="0" />
+<text x="742.0" y="251.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >39 VSYS</text>
+<rect x="694.0" y="216.0" width="96.0" height="18.0" rx="9" fill="#dc2626" stroke="none" stroke-width="0" />
+<text x="742.0" y="229.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >40 VBUS</text>
+<text x="412.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 RX · UART0 TX · I2C0 SDA · PWM0A</text>
+<text x="412.0" y="251.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 CSn · UART0 RX · I2C0 SCL · PWM0B</text>
+<text x="412.0" y="295.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 SCK · UART0 CTS · I2C1 SDA · PWM1A</text>
+<text x="412.0" y="317.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 TX · UART0 RTS · I2C1 SCL · PWM1B</text>
+<text x="412.0" y="339.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 RX · UART1 TX · I2C0 SDA · PWM2A</text>
+<text x="412.0" y="361.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 CSn · UART1 RX · I2C0 SCL · PWM2B</text>
+<text x="412.0" y="405.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 SCK · UART1 CTS · I2C1 SDA · PWM3A</text>
+<text x="412.0" y="427.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 TX · UART1 RTS · I2C1 SCL · PWM3B</text>
+<text x="412.0" y="449.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 RX · UART1 TX · I2C0 SDA · PWM4A</text>
+<text x="412.0" y="471.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 CSn · UART1 RX · I2C0 SCL · PWM4B</text>
+<text x="412.0" y="515.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 SCK · UART1 CTS · I2C1 SDA · PWM5A</text>
+<text x="412.0" y="537.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 TX · UART1 RTS · I2C1 SCL · PWM5B</text>
+<text x="412.0" y="559.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 RX · UART0 TX · I2C0 SDA · PWM6A</text>
+<text x="412.0" y="581.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 CSn · UART0 RX · I2C0 SCL · PWM6B</text>
+<text x="412.0" y="625.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 SCK · UART0 CTS · I2C1 SDA · PWM7A</text>
+<text x="412.0" y="647.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI1 TX · UART0 RTS · I2C1 SCL · PWM7B</text>
+<text x="798.0" y="647.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 RX · UART0 TX · I2C0 SDA · PWM0A</text>
+<text x="798.0" y="625.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 CSn · UART0 RX · I2C0 SCL · PWM0B</text>
+<text x="798.0" y="581.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 SCK · UART0 CTS · I2C1 SDA · PWM1A</text>
+<text x="798.0" y="559.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 TX · UART0 RTS · I2C1 SCL · PWM1B</text>
+<text x="798.0" y="537.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 RX · UART1 TX · I2C0 SDA · PWM2A</text>
+<text x="798.0" y="515.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 CSn · UART1 RX · I2C0 SCL · PWM2B</text>
+<text x="798.0" y="471.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >SPI0 SCK · UART1 CTS · I2C1 SDA · PWM3A</text>
+<text x="798.0" y="449.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >habilita el RP2040; pull-up interno de ~50 kΩ</text>
+<text x="798.0" y="427.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ADC0 · SPI1 SCK · UART1 CTS · I2C1 SDA · PWM5A</text>
+<text x="798.0" y="405.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ADC1 · SPI1 TX · UART1 RTS · I2C1 SCL · PWM5B</text>
+<text x="798.0" y="383.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >tierra analógica</text>
+<text x="798.0" y="361.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ADC2 · SPI1 RX · UART0 TX · I2C0 SDA · PWM6A</text>
+<text x="798.0" y="339.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >referencia del ADC</text>
+<text x="798.0" y="317.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >salida regulada, máx. ~300 mA</text>
+<text x="798.0" y="295.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >a GND apaga la placa</text>
+<text x="798.0" y="251.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >entrada de sistema</text>
+<text x="798.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >5 V del USB</text>
+<text x="24.0" y="760.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Notas</text>
+<text x="24.0" y="782.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >• GP25 maneja el LED de la placa (no sale a la cabecera).</text>
+<text x="24.0" y="804.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >• GP26 a GP28 son entradas ADC; GP29 mide VSYS.</text>
+<text x="24.0" y="832.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Advertencias</text>
+<text x="24.0" y="854.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Los GPIO son de 3,3 V y NO toleran 5 V: usa un convertidor de nivel con señales de 5 V.</text>
+<text x="24.0" y="882.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Fuentes</text>
+<text x="24.0" y="904.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >· https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (pinout y pines 30, 33, 35-40)</text>
+<text x="24.0" y="926.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >· Datasheet RP2040, tabla de selección de función (SPI/UART/I2C/PWM generadas por regla)</text>
+</svg>
