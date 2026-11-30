@@ -200,6 +200,51 @@ def nodemcu():
                  verificado="completo"))
 
 
+# ---------------------------------------------------------------------------------------------- Arduino Nano (ATmega328P) y UNO R4 Minima
+def arduino_nano():
+    """Pinout oficial A000005: https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf (USB arriba; puertos del ATmega328P)."""
+    izq = [("D13", "gpio", ["PB5", "LED_BUILTIN"]), ("3V3", "power", ["+3V3, máx. 50 mA"]), ("AREF", "especial", ["referencia analógica"]), ("A0", "especial", ["PC0", "D14", "ADC0"]),
+           ("A1", "especial", ["PC1", "D15", "ADC1"]), ("A2", "especial", ["PC2", "D16", "ADC2"]), ("A3", "especial", ["PC3", "D17", "ADC3"]), ("A4", "especial", ["PC4", "D18", "ADC4"]),
+           ("A5", "especial", ["PC5", "D19", "ADC5"]), ("A6", "especial", ["ADC6", "solo analógico"]), ("A7", "especial", ["ADC7", "solo analógico"]), ("5V", "power", ["+5V"]),
+           ("RESET", "reset", ["PC6"]), ("GND", "gnd", []), ("VIN", "power", ["entrada de 7 a 12 V"])]
+    der = [("D12", "gpio", ["PB4", "CIPO"]), ("D11", "gpio", ["PB3", "COPI", "PWM"]), ("D10", "gpio", ["PB2", "PWM"]), ("D9", "gpio", ["PB1", "PWM"]), ("D8", "gpio", ["PB0"]),
+           ("D7", "gpio", ["PD7"]), ("D6", "gpio", ["PD6", "PWM"]), ("D5", "gpio", ["PD5", "PWM"]), ("D4", "gpio", ["PD4"]), ("D3", "gpio", ["PD3", "PWM"]), ("D2", "gpio", ["PD2"]),
+           ("GND", "gnd", []), ("RESET", "reset", ["PC6"]), ("D0", "gpio", ["PD0", "RX"]), ("D1", "gpio", ["PD1", "TX"])]
+    pines = [pin(i + 1, nm, fu, t, False, "izq", i) for i, (nm, t, fu) in enumerate(izq)] + [pin(16 + i, nm, fu, t, False, "der", i) for i, (nm, t, fu) in enumerate(der)]
+    guardar(dict(id="arduino-nano-v3", nombre="Arduino Nano (v3, ATmega328P)", familia="arduino", tipo="modulo", paquete="Nano (30 pines, USB mini-B arriba)", alimentacion="USB o VIN de 7 a 12 V",
+                 logica="5 V", tolerante_5v=True, dibujo={"estilo": "nano", "usb": "arriba"}, pines=pines,
+                 notas=["LED_BUILTIN es D13 (PB5). Además hay LED de TX, RX y de alimentación.", "Numeración de los datos: columna izquierda 1 a 15 y derecha 16 a 30, de arriba abajo con el USB arriba.",
+                        "Según el ATmega328P (no figura en el PDF oficial): A4 y A5 son SDA y SCL (I²C), D2 y D3 admiten interrupción externa, D13/D12/D11/D10 son SCK/MISO/MOSI/SS."],
+                 advertencias=["Máximo 20 mA por pin de E/S y 50 mA en el pin 3V3 (PDF oficial).", "Las salidas son de 5 V: no las conectes directamente a entradas de 3,3 V.",
+                               "A6 y A7 son solo entradas analógicas (no son E/S digitales)."],
+                 fuentes=["https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf (pinout oficial; VIN 7-12 V, 20 mA por pin)", "https://docs.arduino.cc/hardware/nano/ (conector mini-B, 45 x 18 mm)"],
+                 verificado="parcial"))
+
+
+def arduino_uno_r4():
+    """Pinout oficial ABX00080: https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf (vista superior; cabeceras con hueco entre grupos)."""
+    der = [(0, "D15/SCL", "gpio", ["P100", "IIC_SCL1", "A5"]), (1, "D14/SDA", "gpio", ["P101", "IIC_SDA1", "A4"]), (2, "AREF", "especial", ["referencia analógica"]), (3, "GND", "gnd", []),
+           (4, "D13", "gpio", ["P111", "RSPCKB", "LED_BUILTIN"]), (5, "D12", "gpio", ["P110", "CIPOB"]), (6, "D11", "gpio", ["P109", "COPIB", "PWM"]), (7, "D10", "gpio", ["P112", "SSLB0", "PWM"]),
+           (8, "D9", "gpio", ["P303", "PWM"]), (9, "D8", "gpio", ["P304"]),
+           (11, "D7", "gpio", ["P107"]), (12, "D6", "gpio", ["P106", "PWM"]), (13, "D5", "gpio", ["P102", "PWM"]), (14, "D4", "gpio", ["P103"]), (15, "D3", "gpio", ["P104", "PWM"]),
+           (16, "D2", "gpio", ["P105"]), (17, "D1/TX", "gpio", ["P302", "SCI_TXD2"]), (18, "D0/RX", "gpio", ["P301", "SCI_RXD2"])]
+    izq = [(4, "BOOT", "especial", ["arranque"]), (5, "IOREF", "especial", ["referencia de E/S (5 V)"]), (6, "RESET", "reset", []), (7, "3V3", "power", ["salida de 3,3 V"]),
+           (8, "5V", "power", ["salida de 5 V"]), (9, "GND", "gnd", []), (10, "GND", "gnd", []), (11, "VIN", "power", ["entrada de 6 a 24 V"]),
+           (13, "A0", "especial", ["P014", "AN009"]), (14, "A1", "especial", ["P000", "AN000"]), (15, "A2", "especial", ["P001", "AN001"]), (16, "A3", "especial", ["P002", "AN002"]),
+           (17, "A4", "especial", ["P101", "AN021", "= D14/SDA"]), (18, "A5", "especial", ["P100", "AN022", "= D15/SCL"])]
+    pines = [pin(i + 1, nm, fu, t, False, "izq", fila) for i, (fila, nm, t, fu) in enumerate(izq)]
+    pines += [pin(len(izq) + 1 + i, nm, fu, t, False, "der", fila) for i, (fila, nm, t, fu) in enumerate(der)]
+    guardar(dict(id="arduino-uno-r4-minima", nombre="Arduino UNO R4 Minima", familia="arduino", tipo="modulo", paquete="UNO R4 Minima (vista superior, USB-C y jack arriba)", alimentacion="USB-C o VIN de 6 a 24 V",
+                 logica="5 V", tolerante_5v=True, dibujo={"estilo": "uno-r4", "usb": "arriba"}, pines=pines,
+                 notas=["La cabecera izquierda es la de potencia y analógica (BOOT…VIN, A0 a A5) y la derecha la digital (D15/SCL… D0/RX), como en el pinout oficial.",
+                        "A4 y A5 son los mismos pines que D14/SDA y D15/SCL: solo un periférico a la vez.", "LED_BUILTIN es D13 (P111); hay también LED de TX (P012) y RX (P013).",
+                        "Numeración de los datos: izquierda 1 a 14 y derecha 15 a 32, de arriba abajo."],
+                 advertencias=["Placa de 5 V (documentación oficial).", "Máximo 8 mA por pin y 60 mA en total (PDF oficial): para un LED usa una resistencia de al menos 330 Ω.",
+                               "Solo se cubre el UNO R4 Minima: el UNO R4 WiFi (con ESP32-S3) no se verificó y puede diferir."],
+                 fuentes=["https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf (pinout oficial, vista superior)", "https://docs.arduino.cc/hardware/uno-r4-minima/ (5 V, USB-C, RA4M1)"],
+                 verificado="completo"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pyxpic", default=os.environ.get("PYXPIC_DEVICES"), help="carpeta devices/ de PyxPic (o variable PYXPIC_DEVICES)")
@@ -214,6 +259,8 @@ def main():
     pico()
     esp32()
     nodemcu()
+    arduino_nano()
+    arduino_uno_r4()
 
 
 if __name__ == "__main__":

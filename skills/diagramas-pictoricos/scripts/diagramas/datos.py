@@ -61,8 +61,9 @@ def validar(d):
     if d["tipo"] == "modulo":
         for lado in ("izq", "der"):
             filas = sorted(p["fila"] for p in d["pines"] if p.get("lado") == lado)
-            if filas != list(range(len(filas))):
-                e.append(f"lado {lado}: las filas no son 0..k-1 sin repetir")
+            # las filas pueden tener huecos (las cabeceras del UNO se separan en grupos), pero no repetirse ni ser negativas
+            if len(set(filas)) != len(filas) or any(f < 0 for f in filas):
+                e.append(f"lado {lado}: filas repetidas o negativas")
         if any(p.get("lado") not in ("izq", "der") for p in d["pines"]):
             e.append("hay pines de un modulo sin lado")
         if "dibujo" not in d or "estilo" not in d["dibujo"]:

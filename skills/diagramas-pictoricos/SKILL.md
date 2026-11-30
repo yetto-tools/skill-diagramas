@@ -1,6 +1,6 @@
 ---
 name: diagramas-pictoricos
-description: Diseña diagramas de montaje pictóricos (pictográficos) en SVG para PIC, PICAXE, Raspberry Pi Pico (RP2040), ESP32 y ESP8266 — el chip o la placa vistos desde arriba, patas rotuladas, cables de colores, piezas reconocibles (resistencia con su código de colores, LED, pulsador, USB-serie, sonda de osciloscopio), tabla «pata → qué es → a dónde va» y pasos para armarlo; también pinouts completos. Úsala siempre que haya que dibujar cómo conectar un microcontrolador o una placa de desarrollo, un pinout, un esquema de conexión para pruebas en hardware, o cuando alguien diga que un diagrama es "feo", "abstracto" o "no parece real". Use it for wiring/assembly diagrams and pictorial pinouts of PIC, PICAXE, RP2040, ESP32 and ESP8266; not for textbook schematic symbols.
+description: Diseña diagramas de montaje pictóricos (pictográficos) en SVG para PIC, PICAXE, Raspberry Pi Pico (RP2040), ESP32, ESP8266 y Arduino (Nano v3, UNO R4 Minima) — el chip o la placa vistos desde arriba, patas rotuladas, cables de colores, piezas reconocibles (resistencia con su código de colores, LED, pulsador, USB-serie, sonda de osciloscopio), tabla «pata → qué es → a dónde va» y pasos para armarlo; también pinouts completos. Úsala siempre que haya que dibujar cómo conectar un microcontrolador o una placa de desarrollo, un pinout, un esquema de conexión para pruebas en hardware, o cuando alguien diga que un diagrama es "feo", "abstracto" o "no parece real". Use it for wiring/assembly diagrams and pictorial pinouts of PIC, PICAXE, RP2040, ESP32 and ESP8266; not for textbook schematic symbols.
 ---
 
 # Diagramas pictóricos de montaje
@@ -11,7 +11,7 @@ Un diagrama de montaje responde a **«¿qué cable va a qué pata?»**. Quien lo
 
 ## Qué hay (en `scripts/` y `datos/`, listo para usar)
 ```
-python scripts/diagramas_cli.py listar                      # las 10 placas/chips con datos
+python scripts/diagramas_cli.py listar                      # las 12 placas/chips con datos
 python scripts/diagramas_cli.py validar                     # coherencia de los datos
 python scripts/diagramas_cli.py pinout <id|todos> -o DIR    # pinout completo
 python scripts/diagramas_cli.py ejemplo <nombre|todos> -o DIR   # montajes de ejemplo
@@ -22,6 +22,7 @@ python scripts/diagramas_cli.py ejemplo <nombre|todos> -o DIR   # montajes de ej
 | PICAXE | `picaxe-08m2`, `picaxe-14m2`, `picaxe-20m2` | DIP |
 | RP2040 | `rp2040-pico` | placa realista (USB arriba) |
 | ESP32 | `esp32-devkitc-v4` | placa realista (USB arriba, girada 180° respecto a la guía de Espressif) |
+| Arduino | `arduino-nano-v3`, `arduino-uno-r4-minima` | placa realista (Nano con USB mini-B arriba; UNO R4 en vista superior con cabeceras izquierda y derecha) |
 | ESP8266 | `esp8266-nodemcu-v1` | placa realista (USB arriba, girada 180° respecto al mapa oficial) |
 
 Cada JSON lleva `fuentes` (URL o documento y página) y `verificado`. **Los números de pata salen de los datos, nunca de la memoria.** Si la placa pedida no está, se añade (ver «Añadir una placa»).
@@ -57,6 +58,8 @@ Bloques: `vdd`, `gnd`, `pullup`, `led`, `pulsador`, `usb_serie(tx, rx)`. `fuente
 - **PICAXE**: C.5 y C.3 (08M2, 14M2) y C.6 (20M2) son solo entrada; «Serial In/Out» son las patas de descarga. **El circuito de descarga no se dibuja** (no está verificado): remitir al manual 1 de PICAXE.
 - **RP2040 (Pico)**: GPIO de 3,3 V que **no toleran 5 V**; alimentada por USB (VBUS) o VSYS; 3V3(OUT) máx. ~300 mA; GP25 es el LED de la placa.
 - **ESP32-DevKitC V4**: GPIO6–11 (D0–D3, CMD, CLK) son de la flash: no usar; IO34/35/VP/VN solo entrada; IO0 = arranque; 3,3 V, no tolera 5 V. Evitar IO0, IO2, IO12, IO15 para entradas/salidas externas al arrancar.
+- **Arduino Nano (v3, ATmega328P)**: 5 V; máx. 20 mA por pin y 50 mA en 3V3; VIN 7–12 V; A6 y A7 son solo analógicas; LED_BUILTIN = D13. Verificado en el pinout oficial A000005; A4/A5 = I²C, D2/D3 = interrupciones y SCK/MISO/MOSI/SS **no figuran** en ese PDF (se anotan como conocimiento estándar del ATmega328P) y `verificado` es «parcial».
+- **Arduino UNO R4 Minima**: placa de **5 V**; máx. **8 mA por pin y 60 mA en total** (el LED con ≥330 Ω); A4/A5 son los mismos pines que D14/SDA y D15/SCL; VIN 6–24 V; USB-C. Solo el Minima: el **UNO R4 WiFi no se verificó**.
 - **ESP8266 (NodeMCU v1.0)**: GPIO0 (D3), GPIO2 (D4) y GPIO15 (D8) fijan el arranque; D0 (GPIO16) sin interrupción ni PWM/I2C; A0 admite 0–3,3 V por su divisor; 3,3 V: **tratar como no tolerante a 5 V** (la tolerancia no se confirmó en las fuentes leídas).
 
 ## Añadir una placa o chip

@@ -2,7 +2,7 @@
 
 Una **skill de Claude Code** y una biblioteca en Python (solo biblioteca estándar) para dibujar **diagramas de montaje pictóricos** en SVG: el chip o la placa vistos desde arriba, patas rotuladas, cables de colores por función, piezas reconocibles, una tabla «pata → qué es → a dónde va» y los pasos para armarlo.
 
-Familias con datos verificados: **PIC**, **PICAXE**, **Raspberry Pi Pico (RP2040)**, **ESP32** y **ESP8266**.
+Familias con datos verificados: **PIC**, **PICAXE**, **Raspberry Pi Pico (RP2040)**, **ESP32**, **ESP8266** y **Arduino** (Nano v3 y UNO R4 Minima).
 
 | | |
 |---|---|
@@ -50,9 +50,11 @@ ejemplos/               pinouts y montajes de ejemplo generados
 | PICAXE-08M2 / 14M2 / 20M2 | diagramas oficiales de <https://picaxe.com/what-is-picaxe/picaxe-pinouts/> |
 | Raspberry Pi Pico | datasheet de la Pico; funciones de GPIO por la tabla de selección de función del RP2040 |
 | ESP32-DevKitC V4 | tablas J2/J3 de la [guía de usuario de Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) |
+| Arduino Nano | [pinout oficial A000005](https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf) |
+| Arduino UNO R4 Minima | [pinout oficial ABX00080](https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf) |
 | NodeMCU v1.0 | [mapa de pines oficial](https://github.com/nodemcu/nodemcu-devkit-v1.0) y la tabla D-etiqueta → GPIO de Random Nerd Tutorials |
 
-**Sin confirmar**: si los GPIO del ESP8266 toleran 5 V (se tratan como no tolerantes); el circuito de descarga de PICAXE (no se dibuja).
+**Sin confirmar**: si los GPIO del ESP8266 toleran 5 V (se tratan como no tolerantes); el circuito de descarga de PICAXE (no se dibuja); el UNO R4 WiFi (solo se cubre el Minima); en el Nano, I²C/interrupciones/SPI (no están en el PDF oficial).
 
 ## Añadir una placa
 Ver «Añadir una placa o chip» en [`SKILL.md`](skills/diagramas-pictoricos/SKILL.md): fuente oficial, JSON en `datos/`, `validar` y una prueba con valores comprobados contra la fuente.

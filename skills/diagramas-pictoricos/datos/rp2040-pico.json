@@ -7,6 +7,7 @@
  "alimentacion": "USB 5 V (VBUS) o VSYS",
  "logica": "3,3 V",
  "tolerante_5v": false,
+ "numerar": true,
  "dibujo": {
   "estilo": "pico",
   "usb": "arriba"
@@ -491,6 +492,5 @@
   "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (pinout y pines 30, 33, 35-40)",
   "Datasheet RP2040, tabla de selección de función (SPI/UART/I2C/PWM generadas por regla)"
  ],
- "verificado": "completo",
- "numerar": true
+ "verificado": "completo"
 }

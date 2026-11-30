@@ -13,9 +13,9 @@ from diagramas import ejemplos, pinout  # noqa: E402
 
 
 class Datos(unittest.TestCase):
-    def test_hay_las_diez_placas_y_son_coherentes(self):
+    def test_hay_las_doce_placas_y_son_coherentes(self):
         ids = D.catalogo()
-        self.assertEqual(len(ids), 10, ids)
+        self.assertEqual(len(ids), 12, ids)
         for i in ids:
             self.assertEqual(D.validar(D.cargar(i)), [], i)
 
@@ -27,7 +27,7 @@ class Datos(unittest.TestCase):
 
     def test_numero_de_pines(self):
         esperado = {"pic16f887": 40, "pic16f876a": 28, "pic16f628a": 18, "pic12f675": 8, "picaxe-08m2": 8, "picaxe-14m2": 14, "picaxe-20m2": 20,
-                    "rp2040-pico": 40, "esp32-devkitc-v4": 38, "esp8266-nodemcu-v1": 30}
+                    "rp2040-pico": 40, "esp32-devkitc-v4": 38, "esp8266-nodemcu-v1": 30, "arduino-nano-v3": 30, "arduino-uno-r4-minima": 32}
         for i, n in esperado.items():
             self.assertEqual(len(D.cargar(i)["pines"]), n, i)
 
@@ -62,6 +62,17 @@ class Datos(unittest.TestCase):
         self.assertEqual(sum(1 for p in esp["pines"] if p["lado"] == "der"), 19)
         self.assertIn("GPIO5", D.pin(D.cargar("esp8266-nodemcu-v1"), "D1")["funciones"])
         self.assertIn("GPIO16", D.pin(D.cargar("esp8266-nodemcu-v1"), "D0")["funciones"])
+        nano = D.cargar("arduino-nano-v3")                           # pinout oficial A000005
+        self.assertIn("PB5", D.pin(nano, "D13")["funciones"])
+        self.assertIn("PC4", D.pin(nano, "A4")["funciones"])
+        self.assertIn("PD1", D.pin(nano, "D1")["funciones"])
+        self.assertEqual(sum(1 for p in nano["pines"] if p["lado"] == "izq"), 15)
+        uno = D.cargar("arduino-uno-r4-minima")                      # pinout oficial ABX00080
+        self.assertIn("P111", D.pin(uno, "D13")["funciones"])
+        self.assertIn("IIC_SDA1", D.pin(uno, "D14/SDA")["funciones"])
+        self.assertIn("SCI_TXD2", D.pin(uno, "D1/TX")["funciones"])
+        self.assertEqual(sum(1 for p in uno["pines"] if p["lado"] == "izq"), 14)
+        self.assertEqual(sum(1 for p in uno["pines"] if p["lado"] == "der"), 18)
 
     def test_posicion_dip(self):
         d = D.cargar("pic16f887")
@@ -86,7 +97,7 @@ class Generacion(unittest.TestCase):
     def test_ejemplos_de_montaje(self):
         with tempfile.TemporaryDirectory() as t:
             rutas = ejemplos.generar("todos", t)
-            self.assertEqual(len(rutas), 6)
+            self.assertEqual(len(rutas), 8)
             for r in rutas:
                 texto = self._xml(r)
                 self.assertIn("sin armar ni medir", texto)           # honestidad: son propuestas

@@ -95,7 +95,7 @@ class Montaje:
         usb = [i for i in self.items if i["k"] == "usb"]
         ext = {}
         for l in ("izq", "der"):
-            ext[l] = (CH if cadena[l] else 0) + CARRIL * (carriles(l) + 1) + 50
+            ext[l] = (CH if cadena[l] else 0) + CARRIL * (carriles(l) + 1) + 90
         if usb:
             ext[self._lado(usb[0]["n"])] += 230
         if self.fuente == "externa":

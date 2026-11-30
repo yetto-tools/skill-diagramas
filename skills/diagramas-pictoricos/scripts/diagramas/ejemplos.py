@@ -92,8 +92,37 @@ def nodemcu_led_pulsador(salida):
     return m.guardar(salida)
 
 
+def arduino_nano_led_pulsador(salida):
+    d = D.cargar("arduino-nano-v3")
+    m = Montaje("arduino-nano-led-pulsador", d, "LED y pulsador en el Arduino Nano", "Nano · LED en D9 (con resistencia) y pulsador en D4 · alimentado por USB", fuente="modulo")
+    m.gnd(27)
+    m.led(19)
+    m.pulsador(24)
+    m.pasos = ["Alimenta la placa por su mini-USB.",
+               "LED en D9 con 330 Ω: ánodo (pata larga) hacia la resistencia, cátodo a GND.",
+               "Pulsador entre D4 y GND, con la pull-up interna activada en tu programa (INPUT_PULLUP).",
+               "El pulsador pulsado lee LOW; sin pulsar, HIGH."]
+    m.avisos = ["Máximo 20 mA por pin: la resistencia de 330 Ω lo respeta.", AVISO_PROPUESTA]
+    return m.guardar(salida)
+
+
+def arduino_uno_r4_led_pulsador(salida):
+    d = D.cargar("arduino-uno-r4-minima")
+    m = Montaje("arduino-uno-r4-led-pulsador", d, "LED y pulsador en el Arduino UNO R4 Minima", "UNO R4 Minima · LED en D9 y pulsador en D4 · alimentado por USB-C", fuente="modulo")
+    m.gnd(18)
+    m.led(23)
+    m.pulsador(28)
+    m.pasos = ["Alimenta la placa por su USB-C (o por el jack, de 6 a 24 V).",
+               "LED en D9 con 330 Ω: ánodo (pata larga) hacia la resistencia, cátodo a GND.",
+               "Pulsador entre D4 y GND, con la pull-up interna activada en tu programa (INPUT_PULLUP).",
+               "El pulsador pulsado lee LOW; sin pulsar, HIGH."]
+    m.avisos = ["Máximo 8 mA por pin y 60 mA en total (PDF oficial): con 330 Ω un LED rojo toma unos 4 mA, dentro del límite.", AVISO_PROPUESTA]
+    return m.guardar(salida)
+
+
 EJEMPLOS = {"pic16f887-led": pic16f887_led, "pic16f887-uart": pic16f887_uart, "picaxe-08m2-led": picaxe_08m2_led, "rp2040-pico-led-pulsador": pico_led_pulsador,
-            "esp32-devkitc-led-pulsador": esp32_led_pulsador, "esp8266-nodemcu-led-pulsador": nodemcu_led_pulsador}
+            "esp32-devkitc-led-pulsador": esp32_led_pulsador, "esp8266-nodemcu-led-pulsador": nodemcu_led_pulsador,
+            "arduino-nano-led-pulsador": arduino_nano_led_pulsador, "arduino-uno-r4-led-pulsador": arduino_uno_r4_led_pulsador}
 
 
 def generar(que, salida):

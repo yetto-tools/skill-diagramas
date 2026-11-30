@@ -49,6 +49,8 @@ ESTILOS = {
     "pico": dict(pcb="#1f8a4c", borde="#14532d", ancho=170, pad_top=60, pad_bot=60, silk="#f0fdf4", pad="oro"),
     "esp32-devkitc": dict(pcb="#111827", borde="#030712", ancho=236, pad_top=40, pad_bot=18, silk="#e5e7eb", pad="blanco"),
     "nodemcu": dict(pcb="#111827", borde="#030712", ancho=212, pad_top=40, pad_bot=38, silk="#e5e7eb", pad="blanco"),
+    "nano": dict(pcb="#0e7490", borde="#164e63", ancho=168, pad_top=62, pad_bot=64, silk="#ecfeff", pad="oro"),
+    "uno-r4": dict(pcb="#0e7c86", borde="#134e4a", ancho=340, pad_top=84, pad_bot=70, silk="#ecfeff", pad="negro"),
 }
 ORO, PLATA, PLATA_OSC = "#d6b25e", "#d1d5db", "#9ca3af"
 
@@ -184,7 +186,80 @@ def _arte_nodemcu(h, d, est, cx, top, alto, x0, x1):
     _antena(h, cx - 50, my + 110, 100, alto - (my - top) - 110 - 24, "#1e3a8a")
 
 
-ARTE = {"pico": _arte_pico, "esp32-devkitc": _arte_esp32, "nodemcu": _arte_nodemcu}
+def _logo_arduino(h, cx, y, silk="#f8fafc"):
+    """El simbolo del infinito de Arduino: dos aros con «−» y «+»."""
+    h.circ(cx - 15, y, 13, "none", silk, 3.2)
+    h.circ(cx + 15, y, 13, "none", silk, 3.2)
+    h.txt(cx - 15, y + 5, "−", 15, silk, "middle", "bold")
+    h.txt(cx + 15, y + 5, "+", 15, silk, "middle", "bold")
+
+
+def _icsp(h, x, y, etq="ICSP"):
+    """Cabecera ICSP de 2x3: carcasa negra y seis pines dorados."""
+    h.rect(x, y, 36, 24, "#0b1120", "#334155", 1, 2)
+    for i in range(3):
+        for j in range(2):
+            h.circ(x + 8 + i * 10, y + 7 + j * 10, 2.6, "url(#oro)")
+    h.txt(x + 18, y + 38, etq, 7.5, "#e5e7eb", "middle")
+
+
+def _led_smd(h, x, y, color, etq):
+    h.rect(x - 4, y - 2.5, 8, 5, color, "#0f172a", 0.6, 1)
+    h.txt(x + 9, y + 3, etq, 6.5, "#e5e7eb", "start")
+
+
+def _arte_nano(h, d, est, cx, top, alto, x0, x1):
+    silk = est["silk"]
+    h.rect(cx - 21, top - 11, 42, 32, "url(#metal)", "#6b7280", 1.2, 3)
+    h.rect(cx - 15, top + 1, 30, 9, "#0b1120", "#374151", 1, 2)
+    h.txt(cx, top + 34, "mini-USB", 7, silk, "middle")
+    _ic(h, cx - 20, top + 48, 40, 16, "FT232RL", False, True)
+    _led_smd(h, cx - 30, top + 92, "#ef4444", "TX")
+    _led_smd(h, cx - 30, top + 104, "#22c55e", "RX")
+    _led_smd(h, cx + 12, top + 92, "#f59e0b", "L")
+    _led_smd(h, cx + 12, top + 104, "#22c55e", "ON")
+    _ic(h, cx - 20, top + 124, 40, 40, "ATmega328P")
+    h.rect(cx + 26, top + 176, 18, 8, PLATA, "#6b7280", 0.8, 1.5)
+    _boton(h, cx, top + 206, None)
+    h.txt(cx, top + 232, "RESET", 7, silk, "middle")
+    h.add(f'<text x="{cx}" y="{top+292}" font-size="13" fill="{silk}" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" letter-spacing="1">NANO</text>')
+    h.txt(cx, top + 306, "ARDUINO", 7.5, silk, "middle")
+    _icsp(h, cx - 18, alto - 52)
+
+
+def _arte_uno_r4(h, d, est, cx, top, alto, x0, x1):
+    silk = est["silk"]
+    for ax, ay in ((x0 + 40, top + 62), (x1 - 104, top + 66), (x0 + 60, top + alto - 24), (x1 - 60, top + alto - 24)):
+        _agujero(h, ax, ay, est["pcb"])
+    h.rect(x0 + 50, top - 14, 58, 76, "#0b1120", "#334155", 1.5, 4)
+    h.circ(x0 + 79, top + 14, 11, "#111827", "#475569", 1.2)
+    h.txt(x0 + 79, top + 48, "DC 6-24 V", 7, "#94a3b8", "middle")
+    h.rect(cx + 6, top - 10, 44, 32, "url(#metal)", "#6b7280", 1.2, 3)
+    h.rect(cx + 12, top + 2, 32, 9, "#0b1120", "#374151", 1, 2)
+    h.txt(cx + 28, top + 36, "USB-C", 7, silk, "middle")
+    h.circ(x1 - 40, top + 38, 11, "#f8fafc", "#9ca3af", 1.2)
+    h.circ(x1 - 40, top + 38, 6, "#d1d5db")
+    h.txt(x1 - 40, top + 60, "RESET", 7, silk, "middle")
+    _led_smd(h, x0 + 52, top + 96, "#22c55e", "ON")
+    _led_smd(h, x0 + 52, top + 110, "#f59e0b", "L")
+    _led_smd(h, x0 + 52, top + 124, "#ef4444", "TX")
+    _led_smd(h, x0 + 52, top + 138, "#22c55e", "RX")
+    _ic(h, cx - 32, top + 190, 64, 64, "R7FA4M1AB3CFM")
+    h.circ(cx - 24, top + 198, 2, "#e5e7eb")
+    h.txt(cx, top + 270, "RA4M1 · 48 MHz", 8, silk, "middle")
+    h.rect(cx + 56, top + 200, 16, 8, PLATA, "#6b7280", 0.8, 1.5)
+    for i in range(5):
+        _smd(h, cx - 38 + i * 12, top + 282, 7, 4)
+    _logo_arduino(h, cx, top + 340, silk)
+    h.add(f'<text x="{cx}" y="{top+384}" font-size="14" fill="{silk}" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" letter-spacing="1">UNO R4</text>')
+    h.txt(cx, top + 400, "MINIMA", 10, silk, "middle", "bold")
+    _icsp(h, cx - 30, top + alto - 56)
+    h.rect(x1 - 110, top + alto - 52, 44, 18, "#0b1120", "#334155", 1, 2)
+    for i in range(5):
+        h.circ(x1 - 102 + i * 8.5, top + alto - 43, 2.2, "url(#oro)")
+
+
+ARTE = {"pico": _arte_pico, "esp32-devkitc": _arte_esp32, "nodemcu": _arte_nodemcu, "nano": _arte_nano, "uno-r4": _arte_uno_r4}
 
 
 def dibujar_modulo(h, d, cx, top, usados=None, completo=False, ancho_pastilla=None):
@@ -209,11 +284,16 @@ def dibujar_modulo(h, d, cx, top, usados=None, completo=False, ancho_pastilla=No
         ys[p["n"]] = y
         izq = lado == "izq"
         px = x0 + 11 if izq else x1 - 11
-        if est["pad"] == "oro":
-            h.circ(px, y, 6.2, "url(#oro)", "#92400e", 0.8)
+        if est["pad"] == "negro":
+            # cabecera hembra de plastico negro (las Arduino UNO)
+            h.rect(px - 9, y - 10, 18, 20, "#0b1120", "#334155", 0.8, 2)
+            h.rect(px - 3.5, y - 3.5, 7, 7, "#64748b", "none", 0, 1)
         else:
-            h.circ(px, y, 6.2, "#f8fafc", "#cbd5e1", 0.8)
-        h.circ(px, y, 2.4, est["pcb"])
+            if est["pad"] == "oro":
+                h.circ(px, y, 6.2, "url(#oro)", "#92400e", 0.8)
+            else:
+                h.circ(px, y, 6.2, "#f8fafc", "#cbd5e1", 0.8)
+            h.circ(px, y, 2.4, est["pcb"])
         # nombre serigrafiado junto al pad (en el Pico, el numero de pata; en las demas, el nombre impreso en la placa)
         silk = str(p["n"]) if d.get("numerar") else p["nombre"]
         h.txt(px + (11 if izq else -11), y + 3.2, silk, 8.5, est["silk"], "start" if izq else "end", "bold", MONO)
