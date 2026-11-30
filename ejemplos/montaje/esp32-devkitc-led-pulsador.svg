@@ -234,23 +234,24 @@
 <line x1="239.0" y1="373.0" x2="244.9" y2="373.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <line x1="283.0" y1="353.0" x2="277.1" y2="353.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <line x1="283.0" y1="373.0" x2="277.1" y2="373.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<text x="261.0" y="395.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
+<text x="261.0" y="395.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" ></text>
 <circle cx="147.0" cy="592.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
-<text x="261.0" y="409.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
+<text x="261.0" y="325.0" font-size="11" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
+<text x="261.0" y="337.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
 <text x="34.0" y="644.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. USB arriba.</text></g>
 <rect x="910.0" y="84.0" width="446.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
 <text x="922.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pata</text>
-<text x="990.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Qué es</text>
-<text x="1154.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
+<text x="1002.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Qué es</text>
+<text x="1150.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
 <text x="922.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
-<text x="990.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
-<text x="1154.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
+<text x="1002.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
+<text x="1150.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
 <text x="922.0" y="148.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO22</text>
-<text x="990.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO22 (salida)</text>
-<text x="1154.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
+<text x="1002.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO22 (salida)</text>
+<text x="1150.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
 <text x="922.0" y="172.0" font-size="12.5" fill="#0891b2" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO19</text>
-<text x="990.0" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19 (entrada)</text>
-<text x="1154.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
+<text x="1002.0" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19 (entrada)</text>
+<text x="1150.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
 <text x="914.0" y="208.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Para armarlo</text>
 <text x="914.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >1. Alimenta la placa por su micro-USB.</text>
 <text x="914.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en IO22 (J3 pin 3) con 330 Ω: ánodo (pata larga) hacia la</text>
