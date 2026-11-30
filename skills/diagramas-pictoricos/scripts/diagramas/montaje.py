@@ -248,7 +248,7 @@ class Montaje:
         h, ancho_d, alto_d = self.dibujar()
         tabla = self._tabla()
         col_x = 24 + ancho_d + 28
-        total = max(ancho_pagina, col_x + 430)
+        total = max(ancho_pagina, col_x + 470)
         col_w = total - col_x - 24
         lineas = []
         for i, p in enumerate(self.pasos, 1):

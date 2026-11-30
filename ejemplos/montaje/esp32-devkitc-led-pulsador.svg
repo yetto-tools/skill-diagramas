@@ -1,157 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 922" width="1280" height="922" role="img" aria-labelledby="t d">
-<title id="t">LED y pulsador en el ESP32-DevKitC V4</title><desc id="d">J3: LED en IO23 y pulsador en IO19 · alimentado por USB</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 760" width="1300" height="760" role="img" aria-labelledby="t d">
+<title id="t">LED y pulsador en el ESP32-DevKitC V4</title><desc id="d">J3: LED en IO22 y pulsador en IO19 · alimentado por USB</desc>
 <defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#f1f5f9"/>
 <text x="24.0" y="38.0" font-size="22" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >LED y pulsador en el ESP32-DevKitC V4</text>
-<text x="24.0" y="62.0" font-size="13.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >J3: LED en IO23 y pulsador en IO19 · alimentado por USB</text>
-<rect x="24.0" y="84.0" width="778.0" height="814.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-<g transform="translate(24 84)"><rect x="30.0" y="751.0" width="718.0" height="7.0" rx="3" fill="#1f2937" stroke="none" stroke-width="0" />
-<text x="36.0" y="778.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Riel GND (0 V)</text>
-<rect x="192.0" y="70.0" width="170.0" height="638.0" rx="10" fill="#0f172a" stroke="#020617" stroke-width="2" />
-<rect x="225.0" y="82.0" width="104.0" height="34.0" rx="2" fill="#0b3d2e" stroke="#052e16" stroke-width="1" />
-<polyline points="233.0,108 233.0,90 245.0,90 245.0,108 257.0,108 257.0,90 269.0,90 269.0,108 281.0,108 281.0,90 293.0,90 293.0,108 305.0,108 305.0,90 317.0,90" fill="none" stroke="#d6b25e" stroke-width="2"/>
-<rect x="225.0" y="116.0" width="104.0" height="62.0" rx="3" fill="url(#metal)" stroke="#6b7280" stroke-width="1.2" />
-<text x="277.0" y="142.0" font-size="9.5" fill="#1f2937" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ESP32-WROOM-32E</text>
-<text x="277.0" y="158.0" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >módulo Wi-Fi</text>
-<rect x="255.0" y="686.0" width="44.0" height="26.0" rx="3" fill="url(#metal)" stroke="#6b7280" stroke-width="1.2" />
-<rect x="262.0" y="689.0" width="30.0" height="12.0" rx="2" fill="#111827" stroke="#374151" stroke-width="1" />
-<text x="277.0" y="722.0" font-size="8.5" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >micro-USB</text>
-<rect x="214.0" y="676.0" width="22.0" height="16.0" rx="3" fill="#475569" stroke="#0f172a" stroke-width="1" />
-<circle cx="225.0" cy="684.0" r="5" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
-<text x="225.0" y="706.0" font-size="9" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >EN</text>
-<rect x="318.0" y="676.0" width="22.0" height="16.0" rx="3" fill="#475569" stroke="#0f172a" stroke-width="1" />
-<circle cx="329.0" cy="684.0" r="5" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
-<text x="329.0" y="706.0" font-size="9" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >BOOT</text>
-<text x="277.0" y="210.0" font-size="11" fill="#e2e8f0" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ESP32-DevKitC V4</text>
-<rect x="261.0" y="598.0" width="32.0" height="32.0" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1" />
-<text x="277.0" y="618.0" font-size="8" fill="#94a3b8" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >CP210x</text>
-<circle cx="201.0" cy="231.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="231.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="234.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >3V3</text>
-<circle cx="201.0" cy="253.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="253.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="256.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >EN</text>
-<circle cx="201.0" cy="275.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="275.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="278.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >VP</text>
-<circle cx="201.0" cy="297.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="297.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="300.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >VN</text>
-<circle cx="201.0" cy="319.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="319.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="322.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO34</text>
-<circle cx="201.0" cy="341.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="341.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="344.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO35</text>
-<circle cx="201.0" cy="363.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="363.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="366.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO32</text>
-<circle cx="201.0" cy="385.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="385.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="388.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO33</text>
-<circle cx="201.0" cy="407.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="407.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="410.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO25</text>
-<circle cx="201.0" cy="429.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="429.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="432.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO26</text>
-<circle cx="201.0" cy="451.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="451.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="454.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO27</text>
-<circle cx="201.0" cy="473.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="473.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="476.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO14</text>
-<circle cx="201.0" cy="495.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="495.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="498.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO12</text>
-<circle cx="201.0" cy="517.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="517.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="520.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >GND</text>
-<circle cx="201.0" cy="539.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="539.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="542.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO13</text>
-<circle cx="201.0" cy="561.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="561.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="564.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >D2</text>
-<circle cx="201.0" cy="583.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="583.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="586.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >D3</text>
-<circle cx="201.0" cy="605.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="605.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="608.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >CMD</text>
-<circle cx="201.0" cy="627.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="201.0" cy="627.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="212.0" y="630.5" font-size="8.5" fill="#94a3b8" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" >5V</text>
-<circle cx="353.0" cy="231.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="231.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<circle cx="353.0" cy="253.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="253.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<circle cx="353.0" cy="275.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="275.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="278.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO22</text>
-<circle cx="353.0" cy="297.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="297.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="300.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >TX</text>
-<circle cx="353.0" cy="319.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="319.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="322.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >RX</text>
-<circle cx="353.0" cy="341.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="341.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="344.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO21</text>
-<circle cx="353.0" cy="363.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="363.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="366.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >GND</text>
-<circle cx="353.0" cy="385.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="385.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<circle cx="353.0" cy="407.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="407.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="410.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO18</text>
-<circle cx="353.0" cy="429.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="429.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="432.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO5</text>
-<circle cx="353.0" cy="451.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="451.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="454.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO17</text>
-<circle cx="353.0" cy="473.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="473.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="476.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO16</text>
-<circle cx="353.0" cy="495.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="495.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="498.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO4</text>
-<circle cx="353.0" cy="517.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="517.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="520.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO0</text>
-<circle cx="353.0" cy="539.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="539.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="542.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO2</text>
-<circle cx="353.0" cy="561.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="561.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="564.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >IO15</text>
-<circle cx="353.0" cy="583.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="583.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="586.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >D1</text>
-<circle cx="353.0" cy="605.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="605.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="608.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >D0</text>
-<circle cx="353.0" cy="627.0" r="5" fill="url(#oro)" stroke="#92400e" stroke-width="0.8"/>
-<circle cx="353.0" cy="627.0" r="1.8" fill="#0f172a" stroke="none" stroke-width="1"/>
-<text x="342.0" y="630.5" font-size="8.5" fill="#94a3b8" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" >CLK</text>
-<rect x="366.0" y="222.0" width="78.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
-<text x="405.0" y="235.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
-<rect x="366.0" y="244.0" width="78.0" height="18.0" rx="9" fill="#16a34a" stroke="none" stroke-width="0" />
-<text x="405.0" y="257.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO23</text>
-<rect x="366.0" y="376.0" width="78.0" height="18.0" rx="9" fill="#0891b2" stroke="none" stroke-width="0" />
-<text x="405.0" y="389.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19</text>
-<polyline points="444.0,231.0 674.0,231.0 674.0,754.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="444.0,231.0 674.0,231.0 674.0,754.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="674.0" cy="754.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
-<polyline points="444.0,253.0 552.0,253.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="444.0,253.0 552.0,253.0" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="614.0,253.0 638.0,253.0 638.0,754.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="614.0,253.0 638.0,253.0 638.0,754.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="638.0" cy="754.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
-<g transform="translate(518.0 253.0) rotate(0)">
+<text x="24.0" y="62.0" font-size="13.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >J3: LED en IO22 y pulsador en IO19 · alimentado por USB</text>
+<rect x="24.0" y="84.0" width="778.0" height="652.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<g transform="translate(24 84)"><rect x="30.0" y="589.0" width="718.0" height="7.0" rx="3" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="36.0" y="616.0" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Riel GND (0 V)</text>
+<rect x="383.0" y="70.0" width="236.0" height="476.0" rx="10" fill="#111827" stroke="#030712" stroke-width="2" />
+<rect x="471.0" y="61.0" width="60.0" height="32.0" rx="3" fill="url(#metal)" stroke="#6b7280" stroke-width="1.2" />
+<rect x="478.0" y="74.0" width="46.0" height="14.0" rx="2" fill="#0b1120" stroke="#374151" stroke-width="1" />
+<text x="501.0" y="106.0" font-size="8" fill="#cbd5e1" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >USB</text>
+<rect x="426.0" y="94.0" width="26.0" height="20.0" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="1" />
+<circle cx="439.0" cy="104.0" r="6.5" fill="#374151" stroke="#111827" stroke-width="1"/>
+<circle cx="439.0" cy="104.0" r="3" fill="#9ca3af" stroke="none" stroke-width="1"/>
+<text x="439.0" y="128.0" font-size="7.5" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >BOOT</text>
+<rect x="550.0" y="94.0" width="26.0" height="20.0" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="1" />
+<circle cx="563.0" cy="104.0" r="6.5" fill="#374151" stroke="#111827" stroke-width="1"/>
+<circle cx="563.0" cy="104.0" r="3" fill="#9ca3af" stroke="none" stroke-width="1"/>
+<text x="563.0" y="128.0" font-size="7.5" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >EN</text>
+<rect x="481.0" y="170.0" width="40.0" height="40.0" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1" />
+<rect x="478.0" y="175.7" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="521.0" y="175.7" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="486.7" y="167.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="486.7" y="210.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="478.0" y="182.3" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="521.0" y="182.3" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="493.3" y="167.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="493.3" y="210.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="478.0" y="189.0" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="521.0" y="189.0" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="500.0" y="167.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="500.0" y="210.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="478.0" y="195.7" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="521.0" y="195.7" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="506.7" y="167.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="506.7" y="210.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="478.0" y="202.3" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="521.0" y="202.3" width="3.0" height="2.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="513.3" y="167.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<rect x="513.3" y="210.0" width="2.0" height="3.0" rx="0.5" fill="#9ca3af" stroke="none" stroke-width="0" />
+<circle cx="486.0" cy="175.0" r="1.6" fill="#94a3b8" stroke="none" stroke-width="1"/>
+<text x="501.0" y="193.0" font-size="7" fill="#94a3b8" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >CP2102</text>
+<rect x="449.0" y="182.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="543.0" y="182.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="449.0" y="191.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="543.0" y="191.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="449.0" y="200.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="543.0" y="200.0" width="10.0" height="5.0" rx="0.8" fill="#9ca3af" stroke="#4b5563" stroke-width="0.5" />
+<rect x="483.0" y="230.0" width="36.0" height="24.0" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1" />
+<rect x="493.0" y="254.0" width="16.0" height="10.0" rx="1" fill="#9ca3af" stroke="#6b7280" stroke-width="0.8" />
+<text x="501.0" y="246.0" font-size="6.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3V3</text>
+<rect x="531.0" y="234.0" width="7.0" height="14.0" rx="0.8" fill="#d97706" stroke="#4b5563" stroke-width="0.5" />
+<rect x="435.0" y="350.0" width="132.0" height="128.0" rx="3" fill="url(#metal)" stroke="#6b7280" stroke-width="1.2" />
+<rect x="445.0" y="360.0" width="40.0" height="40.0" rx="1" fill="#fff" stroke="#9ca3af" stroke-width="0.8" />
+<rect x="448.6" y="363.6" width="14.5" height="14.5" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="452.3" y="367.3" width="7.3" height="7.3" rx="0" fill="#fff" stroke="none" stroke-width="0" />
+<rect x="466.8" y="363.6" width="14.5" height="14.5" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="470.5" y="367.3" width="7.3" height="7.3" rx="0" fill="#fff" stroke="none" stroke-width="0" />
+<rect x="448.6" y="381.8" width="14.5" height="14.5" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="452.3" y="385.5" width="7.3" height="7.3" rx="0" fill="#fff" stroke="none" stroke-width="0" />
+<rect x="466.8" y="381.8" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="474.1" y="381.8" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="477.7" y="385.5" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="470.5" y="389.1" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="466.8" y="392.7" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="477.7" y="392.7" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="474.1" y="396.4" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="481.4" y="389.1" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="470.5" y="381.8" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="481.4" y="396.4" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="466.8" y="385.5" width="3.6" height="3.6" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<text x="523.0" y="378.0" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ESP32</text>
+<text x="523.0" y="392.0" font-size="8.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >WROOM-32</text>
+<text x="501.0" y="438.0" font-size="13" fill="#374151" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >ESPRESSIF</text>
+<text x="501.0" y="458.0" font-size="7.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2.4 GHz Wi-Fi + BT</text>
+<rect x="435.0" y="478.0" width="132.0" height="60.0" rx="2" fill="#0b3d2e" stroke="#052e16" stroke-width="1" />
+<polyline points="443.0,530.0 443.0,486.0 451.3,486.0 451.3,530.0 459.6,530.0 459.6,486.0 467.9,486.0 467.9,530.0 476.1,530.0 476.1,486.0 484.4,486.0 484.4,530.0 492.7,530.0 492.7,486.0 501.0,486.0 501.0,530.0 509.3,530.0 509.3,486.0 517.6,486.0 517.6,530.0 525.9,530.0 525.9,486.0 534.1,486.0 534.1,530.0 542.4,530.0 542.4,486.0 550.7,486.0 550.7,530.0" fill="none" stroke="#d6b25e" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="608.0" cy="517.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="517.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="520.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >3V3</text>
+<circle cx="608.0" cy="495.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="495.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="498.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >EN</text>
+<circle cx="608.0" cy="473.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="473.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="476.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >VP</text>
+<circle cx="608.0" cy="451.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="451.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="454.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >VN</text>
+<circle cx="608.0" cy="429.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="429.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="432.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO34</text>
+<circle cx="608.0" cy="407.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="407.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="410.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO35</text>
+<circle cx="608.0" cy="385.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="385.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="388.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO32</text>
+<circle cx="608.0" cy="363.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="363.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="366.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO33</text>
+<circle cx="608.0" cy="341.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="341.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="344.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO25</text>
+<circle cx="608.0" cy="319.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="319.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="322.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO26</text>
+<circle cx="608.0" cy="297.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="297.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="300.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO27</text>
+<circle cx="608.0" cy="275.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="275.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="278.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO14</text>
+<circle cx="608.0" cy="253.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="253.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="256.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO12</text>
+<circle cx="608.0" cy="231.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="231.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="234.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
+<circle cx="608.0" cy="209.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="209.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="212.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO13</text>
+<circle cx="608.0" cy="187.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="187.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="190.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >D2</text>
+<circle cx="608.0" cy="165.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="165.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="168.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >D3</text>
+<circle cx="608.0" cy="143.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="143.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="146.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >CMD</text>
+<circle cx="608.0" cy="121.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="608.0" cy="121.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="597.0" y="124.2" font-size="8.5" fill="#e5e7eb" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace" >5V</text>
+<circle cx="394.0" cy="517.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="517.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="520.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
+<circle cx="394.0" cy="495.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="495.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="498.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO23</text>
+<circle cx="394.0" cy="473.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="473.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="476.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO22</text>
+<circle cx="394.0" cy="451.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="451.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="454.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >TX</text>
+<circle cx="394.0" cy="429.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="429.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="432.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >RX</text>
+<circle cx="394.0" cy="407.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="407.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="410.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO21</text>
+<circle cx="394.0" cy="385.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="385.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="388.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
+<circle cx="394.0" cy="363.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="363.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="366.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO19</text>
+<circle cx="394.0" cy="341.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="341.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="344.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO18</text>
+<circle cx="394.0" cy="319.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="319.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="322.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO5</text>
+<circle cx="394.0" cy="297.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="297.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="300.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO17</text>
+<circle cx="394.0" cy="275.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="275.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="278.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO16</text>
+<circle cx="394.0" cy="253.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="253.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="256.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO4</text>
+<circle cx="394.0" cy="231.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="231.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="234.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO0</text>
+<circle cx="394.0" cy="209.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="209.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="212.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO2</text>
+<circle cx="394.0" cy="187.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="187.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="190.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO15</text>
+<circle cx="394.0" cy="165.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="165.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="168.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >D1</text>
+<circle cx="394.0" cy="143.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="143.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="146.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >D0</text>
+<circle cx="394.0" cy="121.0" r="6.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+<circle cx="394.0" cy="121.0" r="2.4" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="405.0" y="124.2" font-size="8.5" fill="#e5e7eb" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >CLK</text>
+<rect x="301.0" y="508.0" width="78.0" height="18.0" rx="9" fill="#1f2937" stroke="none" stroke-width="0" />
+<text x="340.0" y="521.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
+<rect x="301.0" y="464.0" width="78.0" height="18.0" rx="9" fill="#16a34a" stroke="none" stroke-width="0" />
+<text x="340.0" y="477.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO22</text>
+<rect x="301.0" y="354.0" width="78.0" height="18.0" rx="9" fill="#0891b2" stroke="none" stroke-width="0" />
+<text x="340.0" y="367.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19</text>
+<polyline points="301.0,517.0 71.0,517.0 71.0,592.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="301.0,517.0 71.0,517.0 71.0,592.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.0" cy="592.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
+<polyline points="301.0,473.0 193.0,473.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="301.0,473.0 193.0,473.0" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="131.0,473.0 107.0,473.0 107.0,592.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="131.0,473.0 107.0,473.0 107.0,592.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="107.0" cy="592.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
+<g transform="translate(227.0 473.0) rotate(0)">
 <line x1="-34" y1="0" x2="34" y2="0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <rect x="-22" y="-8" width="44" height="16" rx="7" fill="#e8d5a8" stroke="#a8884a" stroke-width="1"/>
 <rect x="-15" y="-8" width="4" height="16" fill="#f97316"/>
@@ -159,52 +214,52 @@
 <rect x="3" y="-8" width="4" height="16" fill="#7c4a21"/>
 <rect x="16" y="-8" width="4" height="16" fill="#c9a227"/>
 </g>
-<text x="518.0" y="277.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω</text>
-<line x1="614.0" y1="253.0" x2="596.0" y2="253.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<line x1="580.0" y1="253.0" x2="552.0" y2="253.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<path d="M601.0,238.0 a15,15 0 1 0 0,30 z" fill="#b91c1c"/>
-<circle cx="588.0" cy="253.0" r="13" fill="url(#led)" stroke="#991b1b" stroke-width="1.5"/>
-<line x1="599.0" y1="243.0" x2="599.0" y2="263.0" stroke="#7f1d1d" stroke-width="2"/>
-<text x="610.0" y="244.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >−</text>
-<text x="564.0" y="244.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >+</text>
-<text x="588.0" y="285.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >LED</text>
-<polyline points="444.0,385.0 502.0,385.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="444.0,385.0 502.0,385.0" fill="none" stroke="#0891b2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="546.0,385.0 638.0,385.0 638.0,754.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="546.0,385.0 638.0,385.0 638.0,754.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="508.0" y="369.0" width="32.0" height="32.0" rx="4" fill="#374151" stroke="#111827" stroke-width="1.2" />
-<circle cx="524.0" cy="385.0" r="9" fill="#9ca3af" stroke="#4b5563" stroke-width="1.2"/>
-<circle cx="524.0" cy="385.0" r="5" fill="#d1d5db" stroke="none" stroke-width="1"/>
-<line x1="502.0" y1="375.0" x2="507.9" y2="375.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<line x1="502.0" y1="395.0" x2="507.9" y2="395.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<line x1="546.0" y1="375.0" x2="540.1" y2="375.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<line x1="546.0" y1="395.0" x2="540.1" y2="395.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<text x="524.0" y="417.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
-<circle cx="638.0" cy="754.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
-<text x="524.0" y="431.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
-<text x="34.0" y="806.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. USB abajo.</text></g>
-<rect x="830.0" y="84.0" width="426.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="227.0" y="497.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω</text>
+<line x1="131.0" y1="473.0" x2="149.0" y2="473.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<line x1="165.0" y1="473.0" x2="193.0" y2="473.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M144.0,458.0 a15,15 0 1 1 0,30 z" fill="#b91c1c"/>
+<circle cx="157.0" cy="473.0" r="13" fill="url(#led)" stroke="#991b1b" stroke-width="1.5"/>
+<line x1="146.0" y1="463.0" x2="146.0" y2="483.0" stroke="#7f1d1d" stroke-width="2"/>
+<text x="135.0" y="464.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >−</text>
+<text x="181.0" y="464.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >+</text>
+<text x="157.0" y="505.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >LED</text>
+<polyline points="301.0,363.0 243.0,363.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="301.0,363.0 243.0,363.0" fill="none" stroke="#0891b2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="199.0,363.0 107.0,363.0 107.0,592.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="199.0,363.0 107.0,363.0 107.0,592.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="205.0" y="347.0" width="32.0" height="32.0" rx="4" fill="#374151" stroke="#111827" stroke-width="1.2" />
+<circle cx="221.0" cy="363.0" r="9" fill="#9ca3af" stroke="#4b5563" stroke-width="1.2"/>
+<circle cx="221.0" cy="363.0" r="5" fill="#d1d5db" stroke="none" stroke-width="1"/>
+<line x1="199.0" y1="353.0" x2="204.9" y2="353.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<line x1="199.0" y1="373.0" x2="204.9" y2="373.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<line x1="243.0" y1="353.0" x2="237.1" y2="353.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<line x1="243.0" y1="373.0" x2="237.1" y2="373.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<text x="221.0" y="395.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
+<circle cx="107.0" cy="592.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
+<text x="221.0" y="409.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
+<text x="34.0" y="644.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. USB arriba.</text></g>
+<rect x="830.0" y="84.0" width="446.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
 <text x="842.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pata</text>
 <text x="910.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Qué es</text>
-<text x="1065.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
+<text x="1074.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
 <text x="842.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
 <text x="910.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
-<text x="1065.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
-<text x="842.0" y="148.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO23</text>
-<text x="910.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO23 (salida)</text>
-<text x="1065.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
+<text x="1074.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
+<text x="842.0" y="148.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO22</text>
+<text x="910.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO22 (salida)</text>
+<text x="1074.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
 <text x="842.0" y="172.0" font-size="12.5" fill="#0891b2" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO19</text>
 <text x="910.0" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19 (entrada)</text>
-<text x="1065.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
+<text x="1074.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
 <text x="834.0" y="208.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Para armarlo</text>
 <text x="834.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >1. Alimenta la placa por su micro-USB.</text>
-<text x="834.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en IO23 (J3 pin 2) con 330 Ω: ánodo (pata larga) hacia la</text>
+<text x="834.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en IO22 (J3 pin 3) con 330 Ω: ánodo (pata larga) hacia la</text>
 <text x="850.0" y="280.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >resistencia, cátodo a GND (J3 pin 1).</text>
-<text x="834.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre IO19 (J3 pin 8) y GND, con la pull-up interna</text>
-<text x="850.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >activada en tu programa.</text>
+<text x="834.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre IO19 (J3 pin 8) y GND, con la pull-up interna activada</text>
+<text x="850.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >en tu programa.</text>
 <text x="834.0" y="350.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >4. Evita IO0, IO2, IO12 e IO15 para esto (pines de arranque) y no uses</text>
 <text x="850.0" y="368.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >D0-D3, CMD ni CLK (flash).</text>
 <text x="834.0" y="408.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Los GPIO del ESP32 son de 3,3 V y NO toleran 5 V.</text>
-<text x="834.0" y="432.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Diagrama de montaje propuesto, no una fotografía: todavía sin armar</text>
-<text x="834.0" y="450.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >   ni medir. Los valores de los componentes son típicos.</text>
+<text x="834.0" y="432.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Diagrama de montaje propuesto, no una fotografía: todavía sin armar ni</text>
+<text x="834.0" y="450.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >   medir. Los valores de los componentes son típicos.</text>
 </svg>

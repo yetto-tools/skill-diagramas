@@ -3,13 +3,14 @@
  "nombre": "NodeMCU v1.0 (ESP8266)",
  "familia": "esp8266",
  "tipo": "modulo",
- "paquete": "NodeMCU v1.0 ESP-12E (30 pines, USB abajo)",
+ "paquete": "NodeMCU v1.0 ESP-12E (30 pines, USB arriba)",
  "alimentacion": "USB 5 V o VIN; 3V3 regulado",
  "logica": "3,3 V",
  "tolerante_5v": false,
  "dibujo": {
   "estilo": "nodemcu",
-  "usb": "abajo"
+  "usb": "arriba",
+  "giro180": true
  },
  "pines": [
   {
@@ -332,7 +333,7 @@
   }
  ],
  "notas": [
-  "Numeración de este dibujo: cabecera izquierda 1 a 15 y derecha 16 a 30, de arriba abajo con el USB abajo.",
+  "El dibujo gira la placa 180° respecto al mapa oficial (USB arriba, como en las fotos): la cabecera con A0/RSV/SD3… queda a la derecha y la de D0…D10 a la izquierda.",
   "GPIO0 (D3), GPIO2 (D4) y GPIO15 (D8) fijan el modo de arranque: GPIO0 a GND = descarga; GPIO2 debe estar en alto; GPIO15 debe estar en bajo.",
   "El LED azul de usuario del NodeMCU está en D0 (GPIO16) según el mapa oficial; el módulo ESP-12E suele llevar otro en GPIO2."
  ],

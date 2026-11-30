@@ -3,13 +3,14 @@
  "nombre": "ESP32-DevKitC V4",
  "familia": "esp32",
  "tipo": "modulo",
- "paquete": "DevKitC V4 (38 pines, USB abajo)",
+ "paquete": "DevKitC V4 (38 pines, USB arriba)",
  "alimentacion": "USB 5 V o pin 5V; 3V3 regulado",
  "logica": "3,3 V",
  "tolerante_5v": false,
  "dibujo": {
   "estilo": "esp32-devkitc",
-  "usb": "abajo"
+  "usb": "arriba",
+  "giro180": true
  },
  "pines": [
   {
@@ -442,7 +443,7 @@
   }
  ],
  "notas": [
-  "Los números de pin de este dibujo son J2 = 1 a 19 (izquierda) y J3 = 20 a 38 (derecha; el pin J3-1 es el 20).",
+  "El dibujo gira la placa 180° respecto a la guía de Espressif (USB arriba, como en las fotos): la cabecera J2 (3V3, EN, VP…) queda a la derecha y J3 (GND, IO23…) a la izquierda. Los números de pin de los datos son J2 = 1 a 19 y J3 = 20 a 38.",
   "VP, VN, IO34 e IO35 son solo entrada.",
   "IO0 es el pin de arranque (Boot): a GND al reiniciar entra en modo de descarga."
  ],

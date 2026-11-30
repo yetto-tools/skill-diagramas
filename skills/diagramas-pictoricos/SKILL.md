@@ -20,9 +20,9 @@ python scripts/diagramas_cli.py ejemplo <nombre|todos> -o DIR   # montajes de ej
 |---|---|---|
 | PIC | `pic16f887`, `pic16f876a`, `pic16f628a`, `pic12f675` | DIP |
 | PICAXE | `picaxe-08m2`, `picaxe-14m2`, `picaxe-20m2` | DIP |
-| RP2040 | `rp2040-pico` | placa (USB arriba) |
-| ESP32 | `esp32-devkitc-v4` | placa (USB abajo) |
-| ESP8266 | `esp8266-nodemcu-v1` | placa (USB abajo) |
+| RP2040 | `rp2040-pico` | placa realista (USB arriba) |
+| ESP32 | `esp32-devkitc-v4` | placa realista (USB arriba, girada 180° respecto a la guía de Espressif) |
+| ESP8266 | `esp8266-nodemcu-v1` | placa realista (USB arriba, girada 180° respecto al mapa oficial) |
 
 Cada JSON lleva `fuentes` (URL o documento y página) y `verificado`. **Los números de pata salen de los datos, nunca de la memoria.** Si la placa pedida no está, se añade (ver «Añadir una placa»).
 
@@ -43,6 +43,7 @@ Bloques: `vdd`, `gnd`, `pullup`, `led`, `pulsador`, `usb_serie(tx, rx)`. `fuente
 1. El montaje en un panel blanco con borde, vista desde arriba. 2. **Tabla «Pata → Qué es → A dónde va»**. 3. **«Para armarlo»**: orientación del chip, qué unir primero (GND antes que VDD), polaridades, ajustes del instrumento. 4. **Advertencias en rojo**: lo que puede dañar algo y el límite honesto («propuesta de montaje, sin armar ni medir»). 5. `<title>`/`<desc>` y un pie con la convención de vista.
 
 ## Reglas de dibujo
+- **Placas** (Pico, ESP32, NodeMCU): se dibujan **como en los renders de Wokwi** — PCB con su color, micro-USB arriba, botones, chip USB-serie, regulador, módulo Wi-Fi con su QR y su antena en meandro, agujeros de montaje y **el nombre de cada pin serigrafiado junto a su pad**. Si un dato oficial está orientado distinto (USB abajo), se gira con `dibujo.giro180` en el JSON; los nombres y su orden no cambian.
 - **DIP**: cuerpo negro, muesca arriba, punto amarillo en el pin 1. Los pines 1…N/2 bajan por la izquierda y N/2+1…N suben por la derecha (el pin `n` de la derecha está en la fila `N−n`).
 - **Pastillas**: «número + función» del color de la función; el cable **nace del borde exterior** de la pastilla, nunca encima (error real: tapaba todos los rótulos).
 - **Colores** (el mismo en todo): VDD rojo `#dc2626`, GND oscuro `#1f2937`, MCLR/reset naranja `#e08600`, salida verde `#16a34a`, TX azul `#2563eb`, RX violeta `#7c3aed`, otra señal turquesa `#0891b2`. **El color nunca es lo único**: siempre hay texto.

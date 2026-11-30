@@ -66,12 +66,12 @@ def pico_led_pulsador(salida):
 
 def esp32_led_pulsador(salida):
     d = D.cargar("esp32-devkitc-v4")
-    m = Montaje("esp32-devkitc-led-pulsador", d, "LED y pulsador en el ESP32-DevKitC V4", "J3: LED en IO23 y pulsador en IO19 · alimentado por USB", fuente="modulo")
+    m = Montaje("esp32-devkitc-led-pulsador", d, "LED y pulsador en el ESP32-DevKitC V4", "J3: LED en IO22 y pulsador en IO19 · alimentado por USB", fuente="modulo")
     m.gnd(20)
-    m.led(21)
+    m.led(22)
     m.pulsador(27)
     m.pasos = ["Alimenta la placa por su micro-USB.",
-               "LED en IO23 (J3 pin 2) con 330 Ω: ánodo (pata larga) hacia la resistencia, cátodo a GND (J3 pin 1).",
+               "LED en IO22 (J3 pin 3) con 330 Ω: ánodo (pata larga) hacia la resistencia, cátodo a GND (J3 pin 1).",
                "Pulsador entre IO19 (J3 pin 8) y GND, con la pull-up interna activada en tu programa.",
                "Evita IO0, IO2, IO12 e IO15 para esto (pines de arranque) y no uses D0-D3, CMD ni CLK (flash)."]
     m.avisos = ["Los GPIO del ESP32 son de 3,3 V y NO toleran 5 V.", AVISO_PROPUESTA]
@@ -81,7 +81,7 @@ def esp32_led_pulsador(salida):
 def nodemcu_led_pulsador(salida):
     d = D.cargar("esp8266-nodemcu-v1")
     m = Montaje("esp8266-nodemcu-led-pulsador", d, "LED y pulsador en el NodeMCU v1.0 (ESP8266)", "LED en D1 (GPIO5) y pulsador en D6 (GPIO12) · alimentado por USB", fuente="modulo")
-    m.gnd(22)
+    m.gnd(29)
     m.led(17)
     m.pulsador(24)
     m.pasos = ["Alimenta la placa por su micro-USB.",

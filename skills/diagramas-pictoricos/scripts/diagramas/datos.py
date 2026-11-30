@@ -23,6 +23,10 @@ def cargar(id_):
 def posicion(d, pin):
     """(lado, fila) de un pin: «izq»/«der» y fila contada desde arriba. En un DIP: izquierda baja del pin 1 y derecha sube hasta el pin N."""
     if d["tipo"] == "modulo":
+        if d.get("dibujo", {}).get("giro180"):
+            # la placa se dibuja girada 180 grados (USB arriba, como en las fotos): izquierda <-> derecha y las filas se invierten
+            filas = max(p["fila"] for p in d["pines"]) + 1
+            return ("der" if pin["lado"] == "izq" else "izq"), filas - 1 - pin["fila"]
         return pin["lado"], pin["fila"]
     n_total = len(d["pines"])
     mitad = n_total // 2

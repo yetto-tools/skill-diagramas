@@ -1,13 +1,15 @@
-"""Dibujo de chips DIP y de placas (Pico, ESP32-DevKitC, NodeMCU) vistos desde arriba, con una pastilla de color en cada pata usada."""
+"""Dibujo de chips DIP y de placas (Pico, ESP32-DevKitC, NodeMCU) vistos desde arriba, con una pastilla de color en cada pata usada.
+
+Las placas se dibujan con sus componentes reales (como en los renders de Wokwi): USB, botones, chip USB-serie, regulador, modulo Wi-Fi con su QR
+y su antena, agujeros de montaje y las etiquetas serigrafiadas junto a cada pad. Las tres con el USB arriba."""
 from . import datos as D
-from .hoja import COLOR_TIPO, MONO, MUTE, pastilla
+from .hoja import COLOR_TIPO, MONO, pastilla
 
 PITCH = 22
 
 
 def _geom_dip(d):
-    n = len(d["pines"])
-    return n // 2
+    return len(d["pines"]) // 2
 
 
 def dibujar_dip(h, d, cx, top, usados=None, completo=False, ancho_pastilla=82):
@@ -42,90 +44,183 @@ def dibujar_dip(h, d, cx, top, usados=None, completo=False, ancho_pastilla=82):
     return {"y": ys, "izq": x0 - 14 - ancho_pastilla, "der": x0 + ancho + 14 + ancho_pastilla, "x0": x0, "x1": x0 + ancho, "top": top, "bottom": top + alto}
 
 
-# ---------------------------------------------------------------------------------------------- placas
+# ---------------------------------------------------------------------------------------------- piezas de placa
 ESTILOS = {
-    "pico": dict(pcb="#1f8a4c", borde="#14532d", ancho=170, pad_top=64, pad_bot=44, texto="#f0fdf4"),
-    "esp32-devkitc": dict(pcb="#0f172a", borde="#020617", ancho=170, pad_top=150, pad_bot=70, texto="#e2e8f0"),
-    "nodemcu": dict(pcb="#1e293b", borde="#020617", ancho=170, pad_top=132, pad_bot=70, texto="#e2e8f0"),
+    "pico": dict(pcb="#1f8a4c", borde="#14532d", ancho=170, pad_top=60, pad_bot=60, silk="#f0fdf4", pad="oro"),
+    "esp32-devkitc": dict(pcb="#111827", borde="#030712", ancho=236, pad_top=40, pad_bot=18, silk="#e5e7eb", pad="blanco"),
+    "nodemcu": dict(pcb="#111827", borde="#030712", ancho=212, pad_top=40, pad_bot=38, silk="#e5e7eb", pad="blanco"),
 }
+ORO, PLATA, PLATA_OSC = "#d6b25e", "#d1d5db", "#9ca3af"
 
 
-def _usb_micro(h, cx, y, arriba):
-    """Conector micro-USB metalico en el borde superior (arriba=True) o inferior de la placa; y es el borde."""
-    y0 = y - 4 if arriba else y - 22
-    h.rect(cx - 22, y0, 44, 26, "url(#metal)", "#6b7280", 1.2, 3)
-    h.rect(cx - 15, y0 + (8 if arriba else 3), 30, 12, "#111827", "#374151", 1, 2)
-    h.txt(cx, y0 + (21 if arriba else 36), "micro-USB", 8.5, "#cbd5e1", "middle", "normal")
+def _usb_micro(h, cx, y, ancho=56):
+    """Conector micro-USB metalico que sobresale por el borde superior; y es el borde."""
+    h.rect(cx - ancho / 2, y - 9, ancho, 32, "url(#metal)", "#6b7280", 1.2, 3)
+    h.rect(cx - ancho / 2 + 7, y + 4, ancho - 14, 14, "#0b1120", "#374151", 1, 2)
+    h.txt(cx, y + 36, "USB", 8, "#cbd5e1", "middle")
 
 
-def _boton(h, x, y, etq, color="#d1d5db"):
-    h.rect(x - 11, y - 8, 22, 16, "#475569", "#0f172a", 1, 3)
-    h.circ(x, y, 5, color, "#6b7280", 1)
-    h.txt(x, y + 22, etq, 9, "#cbd5e1", "middle", "normal")
+def _boton(h, x, y, etq=None, silk="#e5e7eb"):
+    """Pulsador SMD plateado con su boton redondo."""
+    h.rect(x - 13, y - 10, 26, 20, PLATA, "#6b7280", 1, 3)
+    h.circ(x, y, 6.5, "#374151", "#111827", 1)
+    h.circ(x, y, 3, "#9ca3af")
+    if etq:
+        h.txt(x, y + 24, etq, 7.5, silk, "middle")
 
 
-def _modulo_wifi(h, cx, y, nombre):
-    """Modulo ESP-WROOM/ESP-12E: zona de antena (pistas) arriba y caja metalica con su nombre."""
-    h.rect(cx - 52, y, 104, 34, "#0b3d2e", "#052e16", 1, 2)
-    h.add(f'<polyline points="{cx-44},{y+26} {cx-44},{y+8} {cx-32},{y+8} {cx-32},{y+26} {cx-20},{y+26} {cx-20},{y+8} {cx-8},{y+8} {cx-8},{y+26} {cx+4},{y+26} {cx+4},{y+8} {cx+16},{y+8} {cx+16},{y+26} {cx+28},{y+26} {cx+28},{y+8} {cx+40},{y+8}" fill="none" stroke="#d6b25e" stroke-width="2"/>')
-    h.rect(cx - 52, y + 34, 104, 62, "url(#metal)", "#6b7280", 1.2, 3)
-    h.txt(cx, y + 60, nombre, 9.5 if len(nombre) > 10 else 11, "#1f2937", "middle", "bold")
-    h.txt(cx, y + 76, "módulo Wi-Fi", 9.5, "#374151", "middle")
+def _ic(h, x, y, w, alto, texto="", punto=True, ticks=True):
+    """Circuito integrado negro con marcas de patas y punto de pin 1."""
+    h.rect(x, y, w, alto, "#0b1120", "#334155", 1, 2)
+    if ticks:
+        for i in range(1, 6):
+            for px, py, lw, lh in ((x - 3, y + i * alto / 6, 3, 2), (x + w, y + i * alto / 6, 3, 2)):
+                h.rect(px, py - 1, lw, lh, PLATA_OSC, "none", 0, 0.5)
+            for px, py, lw, lh in ((x + i * w / 6 - 1, y - 3, 2, 3), (x + i * w / 6 - 1, y + alto, 2, 3)):
+                h.rect(px, py, lw, lh, PLATA_OSC, "none", 0, 0.5)
+    if punto:
+        h.circ(x + 5, y + 5, 1.6, "#94a3b8")
+    if texto:
+        h.txt(x + w / 2, y + alto / 2 + 3, texto, 7, "#94a3b8", "middle")
+
+
+def _smd(h, x, y, w=8, alto=4, color="#9ca3af"):
+    h.rect(x, y, w, alto, color, "#4b5563", 0.5, 0.8)
+
+
+def _qr(h, x, y, lado=40):
+    """Un QR de adorno (patron fijo): cuadro blanco con los tres localizadores y modulos negros."""
+    h.rect(x, y, lado, lado, "#fff", "#9ca3af", 0.8, 1)
+    m = lado / 11
+    for ox, oy in ((1, 1), (6, 1), (1, 6)):
+        h.rect(x + ox * m, y + oy * m, 4 * m, 4 * m, "#111", "none", 0, 0)
+        h.rect(x + (ox + 1) * m, y + (oy + 1) * m, 2 * m, 2 * m, "#fff", "none", 0, 0)
+    patron = [(6, 6), (8, 6), (9, 7), (7, 8), (6, 9), (9, 9), (8, 10), (10, 8), (7, 6), (10, 10), (6, 7)]
+    for ox, oy in patron:
+        h.rect(x + ox * m, y + oy * m, m, m, "#111", "none", 0, 0)
+
+
+def _antena(h, x, y, w, alto, fondo):
+    """Zona de antena: PCB sin cobre con la pista en meandro."""
+    h.rect(x, y, w, alto, fondo, "#052e16", 1, 2)
+    pts, n = [], 7
+    paso = (w - 16) / n
+    for i in range(n):
+        xa = x + 8 + i * paso
+        pts += [(xa, y + alto - 8), (xa, y + 8), (xa + paso / 2, y + 8), (xa + paso / 2, y + alto - 8)]
+    h.add('<polyline points="' + " ".join(f"{a:.1f},{b:.1f}" for a, b in pts) + f'" fill="none" stroke="{ORO}" stroke-width="2.2" stroke-linejoin="round"/>')
+
+
+def _agujero(h, x, y, pcb):
+    h.circ(x, y, 9, "#f8fafc", "#cbd5e1", 1)
+    h.circ(x, y, 5.5, pcb)
+
+
+def _arte_pico(h, d, est, cx, top, alto, x0, x1):
+    pcb, silk = est["pcb"], est["silk"]
+    _usb_micro(h, cx, top)
+    h.rect(x0 + 44, top + 14, 11, 8, "#bbf7d0", "#14532d", 0.8, 1)
+    h.txt(x0 + 38, top + 34, "LED", 7.5, silk, "middle")
+    h.circ(x0 + 52, top + 52, 9, "#f8fafc", "#9ca3af", 1.2)
+    h.circ(x0 + 52, top + 52, 5, "#d1d5db")
+    h.txt(x0 + 52, top + 74, "BOOTSEL", 7, silk, "middle")
+    _ic(h, cx - 22, top + 118, 44, 44, "RP2040")
+    h.circ(cx - 14, top + 126, 2, "#e5e7eb")
+    _ic(h, cx - 48, top + 190, 22, 14, "", False, False)
+    h.rect(cx + 24, top + 184, 12, 22, PLATA, "#6b7280", 0.8, 1)
+    for i in range(4):
+        _smd(h, cx - 34 + i * 12, top + 220, 7, 4)
+    h.add(f'<text x="{cx-38}" y="{top+alto/2+30}" font-size="9.5" fill="{silk}" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 {cx-38} {top+alto/2+30})">Raspberry Pi Pico © 2020</text>')
+    for i, (dx, dy) in enumerate(((0, 0), (-9, 8), (9, 8), (-4, 17), (5, 17))):
+        h.circ(cx + 14 + dx, top + alto - 78 + dy, 4.6, "none", silk, 1.2)
+    h.txt(cx, top + alto - 24, "DEBUG", 7.5, silk, "middle")
+    for i in range(3):
+        h.circ(cx - 14 + i * 14, top + alto - 12, 3.4, "url(#oro)")
+
+
+def _arte_esp32(h, d, est, cx, top, alto, x0, x1):
+    pcb, silk = est["pcb"], est["silk"]
+    _usb_micro(h, cx, top, 60)
+    _boton(h, cx - 62, top + 34, "BOOT", silk)
+    _boton(h, cx + 62, top + 34, "EN", silk)
+    _ic(h, cx - 20, top + 100, 40, 40, "CP2102")
+    for i in range(3):
+        _smd(h, cx - 52, top + 112 + i * 9, 10, 5)
+        _smd(h, cx + 42, top + 112 + i * 9, 10, 5)
+    h.rect(cx - 18, top + 160, 36, 24, "#0b1120", "#334155", 1, 2)
+    h.rect(cx - 8, top + 184, 16, 10, PLATA_OSC, "#6b7280", 0.8, 1)
+    h.txt(cx, top + 176, "3V3", 6.5, "#94a3b8", "middle")
+    _smd(h, cx + 30, top + 164, 7, 14, "#d97706")
+    my = top + alto - 196
+    h.rect(cx - 66, my, 132, 128, "url(#metal)", "#6b7280", 1.2, 3)
+    _qr(h, cx - 56, my + 10, 40)
+    h.txt(cx + 22, my + 28, "ESP32", 12, "#1f2937", "middle", "bold")
+    h.txt(cx + 22, my + 42, "WROOM-32", 8.5, "#374151", "middle")
+    h.txt(cx, my + 88, "ESPRESSIF", 13, "#374151", "middle", "bold")
+    h.txt(cx, my + 108, "2.4 GHz Wi-Fi + BT", 7.5, "#4b5563", "middle")
+    _antena(h, cx - 66, my + 128, 132, alto - (my - top) - 128 - 8, "#0b3d2e")
+
+
+def _arte_nodemcu(h, d, est, cx, top, alto, x0, x1):
+    pcb, silk = est["pcb"], est["silk"]
+    for ax, ay in ((x0 + 17, top + 17), (x1 - 17, top + 17), (x0 + 17, top + alto - 17), (x1 - 17, top + alto - 17)):
+        _agujero(h, ax, ay, pcb)
+    _usb_micro(h, cx, top, 56)
+    _boton(h, cx - 56, top + 36, "FLASH", silk)
+    _boton(h, cx + 56, top + 36, "RST", silk)
+    _ic(h, cx - 20, top + 96, 40, 40, "CP2102")
+    for i in range(4):
+        _smd(h, cx - 60, top + 104 + i * 8, 9, 4)
+        _smd(h, cx + 51, top + 104 + i * 8, 9, 4)
+    h.rect(cx - 22, top + 158, 44, 26, "#0b1120", "#334155", 1, 2)
+    h.rect(cx - 10, top + 184, 20, 9, PLATA_OSC, "#6b7280", 0.8, 1)
+    _smd(h, cx + 32, top + 160, 16, 24, "#d97706")
+    my = top + alto - 218
+    h.rect(cx - 50, my, 100, 110, "url(#metal)", "#6b7280", 1.2, 3)
+    h.txt(cx, my + 40, "ISM 2.4GHz", 8.5, "#374151", "middle", "bold")
+    h.txt(cx, my + 54, "PA +25dBm", 7.5, "#4b5563", "middle")
+    h.txt(cx, my + 68, "802.11b/g/n", 8.5, "#374151", "middle", "bold")
+    h.txt(cx, my + 98, "ESP-12E", 9, "#1f2937", "middle", "bold")
+    _antena(h, cx - 50, my + 110, 100, alto - (my - top) - 110 - 24, "#1e3a8a")
+
+
+ARTE = {"pico": _arte_pico, "esp32-devkitc": _arte_esp32, "nodemcu": _arte_nodemcu}
 
 
 def dibujar_modulo(h, d, cx, top, usados=None, completo=False, ancho_pastilla=None):
-    """Placa vista desde arriba con su PCB, USB, botones y modulo, y una fila de pads por lado. Misma devolucion que dibujar_dip."""
-    est = ESTILOS[d["dibujo"]["estilo"]]
+    """Placa vista desde arriba con su PCB, componentes y una fila de pads con su nombre serigrafiado por lado. Misma devolucion que dibujar_dip."""
+    estilo = d["dibujo"]["estilo"]
+    est = ESTILOS[estilo]
     ancho_pastilla = ancho_pastilla or (96 if d.get("numerar") else 78)
     filas = max(p["fila"] for p in d["pines"]) + 1
     ancho = est["ancho"]
     x0, x1 = cx - ancho / 2, cx + ancho / 2
     alto = est["pad_top"] + filas * PITCH + est["pad_bot"]
     h.rect(x0, top, ancho, alto, est["pcb"], est["borde"], 2, 10)
-    arriba_usb = d["dibujo"]["usb"] == "arriba"
-    estilo = d["dibujo"]["estilo"]
-    if estilo == "pico":
-        _usb_micro(h, cx, top, True)
-        _boton(h, x0 + 34, top + 46, "BOOTSEL", "#f8fafc")
-        h.rect(cx - 22, top + est["pad_top"] + 8 * PITCH + 4, 44, 44, "#0b1120", "#334155", 1.2, 3)
-        h.txt(cx, top + est["pad_top"] + 8 * PITCH + 30, "RP2040", 11, "#94a3b8", "middle", "bold")
-        for i in range(3):
-            h.circ(cx - 14 + i * 14, top + alto - 14, 3, "url(#oro)")
-        h.txt(cx, top + alto - 26, "SWD", 8.5, "#bbf7d0", "middle")
-        h.txt(cx, top + est["pad_top"] + 5 * PITCH, "Raspberry Pi Pico", 11, est["texto"], "middle", "bold")
-    else:
-        _modulo_wifi(h, cx, top + 12, "ESP32-WROOM-32E" if estilo == "esp32-devkitc" else "ESP-12E")
-        _usb_micro(h, cx, top + alto, False)
-        if estilo == "esp32-devkitc":
-            _boton(h, cx - 52, top + alto - 24, "EN")
-            _boton(h, cx + 52, top + alto - 24, "BOOT")
-            h.txt(cx, top + est["pad_top"] - 10, "ESP32-DevKitC V4", 11, est["texto"], "middle", "bold")
-        else:
-            _boton(h, cx - 52, top + alto - 24, "RST")
-            _boton(h, cx + 52, top + alto - 24, "FLASH")
-            h.txt(cx, top + est["pad_top"] - 8, "NodeMCU v1.0", 11, est["texto"], "middle", "bold")
-        h.rect(cx - 16, top + est["pad_top"] + filas * PITCH - 40, 32, 32, "#0b1120", "#334155", 1, 2)
-        h.txt(cx, top + est["pad_top"] + filas * PITCH - 20, "CP210x", 8, "#94a3b8", "middle")
+    ARTE[estilo](h, d, est, cx, top, alto, x0, x1)
     ys = {}
     pills = dict(usados or {})
     if completo:
         for p in d["pines"]:
             pills.setdefault(p["n"], (COLOR_TIPO[p["tipo"]], f"{p['n']} {p['nombre']}" if d.get("numerar") else f"{p['nombre']}"))
     for p in d["pines"]:
-        y = top + est["pad_top"] + PITCH / 2 + p["fila"] * PITCH
+        lado, fila = D.posicion(d, p)
+        y = top + est["pad_top"] + PITCH / 2 + fila * PITCH
         ys[p["n"]] = y
-        izq = p["lado"] == "izq"
-        px = x0 + 9 if izq else x1 - 9
-        h.circ(px, y, 5, "url(#oro)", "#92400e", 0.8)
-        h.circ(px, y, 1.8, est["pcb"])
-        if p["n"] not in pills and d.get("numerar"):
-            h.txt(px + (11 if izq else -11), y + 3.5, str(p["n"]), 9, "#cbd5e1", "start" if izq else "end", "normal", MONO)
-        elif p["n"] not in pills:
-            h.txt(px + (11 if izq else -11), y + 3.5, p["nombre"], 8.5, "#94a3b8", "start" if izq else "end", "normal", MONO)
+        izq = lado == "izq"
+        px = x0 + 11 if izq else x1 - 11
+        if est["pad"] == "oro":
+            h.circ(px, y, 6.2, "url(#oro)", "#92400e", 0.8)
+        else:
+            h.circ(px, y, 6.2, "#f8fafc", "#cbd5e1", 0.8)
+        h.circ(px, y, 2.4, est["pcb"])
+        # nombre serigrafiado junto al pad (en el Pico, el numero de pata; en las demas, el nombre impreso en la placa)
+        silk = str(p["n"]) if d.get("numerar") else p["nombre"]
+        h.txt(px + (11 if izq else -11), y + 3.2, silk, 8.5, est["silk"], "start" if izq else "end", "bold", MONO)
     for n, (color, texto) in pills.items():
-        p = D.pin(d, n)
-        borde = (x0 - 4) if p["lado"] == "izq" else (x1 + 4)
-        pastilla(h, borde, ys[n], ancho_pastilla, color, texto, -1 if p["lado"] == "izq" else 1)
+        lado, _ = D.posicion(d, D.pin(d, n))
+        borde = (x0 - 4) if lado == "izq" else (x1 + 4)
+        pastilla(h, borde, ys[n], ancho_pastilla, color, texto, -1 if lado == "izq" else 1)
     return {"y": ys, "izq": x0 - 4 - ancho_pastilla, "der": x1 + 4 + ancho_pastilla, "x0": x0, "x1": x1, "top": top, "bottom": top + alto}
 
 

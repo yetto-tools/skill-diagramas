@@ -165,9 +165,9 @@ def esp32():
         pines.append(pin(i + 1, nombre, fu, tipo, nombre in solo_entrada, "izq", i))
     for i, (nombre, tipo, fu) in enumerate(j3):
         pines.append(pin(20 + i, nombre, fu, tipo, False, "der", i))
-    guardar(dict(id="esp32-devkitc-v4", nombre="ESP32-DevKitC V4", familia="esp32", tipo="modulo", paquete="DevKitC V4 (38 pines, USB abajo)", alimentacion="USB 5 V o pin 5V; 3V3 regulado", logica="3,3 V",
-                 tolerante_5v=False, dibujo={"estilo": "esp32-devkitc", "usb": "abajo"}, pines=pines,
-                 notas=["Los números de pin de este dibujo son J2 = 1 a 19 (izquierda) y J3 = 20 a 38 (derecha; el pin J3-1 es el 20).",
+    guardar(dict(id="esp32-devkitc-v4", nombre="ESP32-DevKitC V4", familia="esp32", tipo="modulo", paquete="DevKitC V4 (38 pines, USB arriba)", alimentacion="USB 5 V o pin 5V; 3V3 regulado", logica="3,3 V",
+                 tolerante_5v=False, dibujo={"estilo": "esp32-devkitc", "usb": "arriba", "giro180": True}, pines=pines,
+                 notas=["El dibujo gira la placa 180° respecto a la guía de Espressif (USB arriba, como en las fotos): la cabecera J2 (3V3, EN, VP…) queda a la derecha y J3 (GND, IO23…) a la izquierda. Los números de pin de los datos son J2 = 1 a 19 y J3 = 20 a 38.",
                         "VP, VN, IO34 e IO35 son solo entrada.", "IO0 es el pin de arranque (Boot): a GND al reiniciar entra en modo de descarga."],
                  advertencias=["D0, D1, D2, D3, CMD y CLK (GPIO6 a GPIO11) comunican con la flash SPI: no los uses.", "Los GPIO son de 3,3 V y no toleran 5 V.",
                                "GPIO16 y GPIO17 solo están libres con los módulos WROOM y SOLO-1 (en WROVER van a la PSRAM)."],
@@ -188,9 +188,9 @@ def nodemcu():
         pines.append(pin(i + 1, nombre, fu, tipo, False, "izq", i))
     for i, (nombre, tipo, fu) in enumerate(der):
         pines.append(pin(16 + i, nombre, fu, tipo, False, "der", i))
-    guardar(dict(id="esp8266-nodemcu-v1", nombre="NodeMCU v1.0 (ESP8266)", familia="esp8266", tipo="modulo", paquete="NodeMCU v1.0 ESP-12E (30 pines, USB abajo)", alimentacion="USB 5 V o VIN; 3V3 regulado",
-                 logica="3,3 V", tolerante_5v=False, dibujo={"estilo": "nodemcu", "usb": "abajo"}, pines=pines,
-                 notas=["Numeración de este dibujo: cabecera izquierda 1 a 15 y derecha 16 a 30, de arriba abajo con el USB abajo.",
+    guardar(dict(id="esp8266-nodemcu-v1", nombre="NodeMCU v1.0 (ESP8266)", familia="esp8266", tipo="modulo", paquete="NodeMCU v1.0 ESP-12E (30 pines, USB arriba)", alimentacion="USB 5 V o VIN; 3V3 regulado",
+                 logica="3,3 V", tolerante_5v=False, dibujo={"estilo": "nodemcu", "usb": "arriba", "giro180": True}, pines=pines,
+                 notas=["El dibujo gira la placa 180° respecto al mapa oficial (USB arriba, como en las fotos): la cabecera con A0/RSV/SD3… queda a la derecha y la de D0…D10 a la izquierda.",
                         "GPIO0 (D3), GPIO2 (D4) y GPIO15 (D8) fijan el modo de arranque: GPIO0 a GND = descarga; GPIO2 debe estar en alto; GPIO15 debe estar en bajo.",
                         "El LED azul de usuario del NodeMCU está en D0 (GPIO16) según el mapa oficial; el módulo ESP-12E suele llevar otro en GPIO2."],
                  advertencias=["Los GPIO son de 3,3 V. No se confirmó en las fuentes leídas si toleran 5 V: trátalos como NO tolerantes (máx. 3,6 V).",
