@@ -15,7 +15,7 @@ class Hoja:
 
     def __init__(self, ancho, alto, titulo, descr):
         self.w, self.h, self.titulo, self.descr, self.o = ancho, alto, titulo, descr, []
-        self.rotulos = []   # textos de piezas: se pintan encima de los cables
+        self.rotulos = []   # capa superior (resistencias, sus textos y nodos): se pinta encima de los cables
 
     def add(self, s):
         self.o.append(s)
@@ -49,6 +49,7 @@ class Hoja:
 
     def nodo(self, x, y, color):
         self.circ(x, y, 4.5, color, "#fff", 1.5)
+        self.rotulos.append(self.o.pop())   # capa superior: la pata de una resistencia no tapa la union
 
     def svg(self, fondo="#f1f5f9"):
         defs = ('<defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>'

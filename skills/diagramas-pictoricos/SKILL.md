@@ -53,6 +53,8 @@ Bloques: `vdd`, `gnd`, `pullup`, `led(pin, sonda=True)`, `pulsador(pin, pullup_i
 - **Alimentación duplicada**: dibuja y nombra *todos* los VDD y VSS del chip (VDD 11 y 32 en el PIC16F887).
 - Instrumentos y módulos **fuera de la zona del chip**, sin tapar rieles ni rótulos.
 
+- **Capas: las resistencias y sus valores van ENCIMA de los cables, nunca debajo** (error real: el cable de la pull-up I2C cruzaba por encima de la resistencia). `piezas.resistencia` ya las manda a la capa superior; una pieza nueva debe hacer lo mismo. Un rótulo tampoco debe quedar atravesado por un cable de otra pata: deja carril libre o cambia el rótulo de lado. Al retocar un SVG a mano, comprueba el orden de los elementos.
+
 ## Particularidades por familia (verificadas; ver `notas` y `advertencias` de cada JSON)
 - **PIC**: MCLR con 10 kΩ a VDD si MCLRE está activo; el PIC16F876A **no tiene oscilador interno** (cristal de 4 MHz con dos condensadores de 22 pF en OSC1/OSC2); el PIC12F675 no tiene UART y sus pines arrancan analógicos.
 - **PICAXE**: C.5 y C.3 (08M2, 14M2) y C.6 (20M2) son solo entrada; «Serial In/Out» son las patas de descarga. **El circuito de descarga no se dibuja** (no está verificado): remitir al manual 1 de PICAXE.
@@ -69,7 +71,7 @@ Bloques: `vdd`, `gnd`, `pullup`, `led(pin, sonda=True)`, `pulsador(pin, pullup_i
 
 ## Verificar (obligatorio, mirando la imagen)
 1. Generar y validar el XML (los tests lo hacen: `python -m unittest discover -s tests`).
-2. **Renderizar y mirar**: `msedge --headless --disable-gpu --screenshot=out.png --window-size=1500,900 file:///ruta.svg` y abrir el PNG con la herramienta de lectura de imágenes. Buscar rótulos tapados, texto solapado, cables que atraviesan cajas, LED/polaridades, TX/RX emparejados, texto cortado.
+2. **Renderizar y mirar**: `msedge --headless --disable-gpu --screenshot=out.png --window-size=1500,900 file:///ruta.svg` y abrir el PNG con la herramienta de lectura de imágenes. Buscar resistencias bajo un cable (ampliar la imagen), rótulos tapados, texto solapado, cables que atraviesan cajas, LED/polaridades, TX/RX emparejados, texto cortado.
 3. Comparar cada número de pata con el JSON/fuente y que la tabla repita lo dibujado.
 4. Con decenas de diagramas, **pedir el visto bueno con 2** antes de generar el resto.
 

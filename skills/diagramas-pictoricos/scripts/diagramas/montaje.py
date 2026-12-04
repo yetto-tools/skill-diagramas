@@ -148,7 +148,7 @@ class Montaje:
         def carriles(lado):
             c = sum(1 for i in lados[lado] if i["k"] in ("vdd", "pullup", "gnd") and self._lado(i["n"]) == lado)
             for i in i2cs:
-                c += (self._lado(i["n"]) == lado) + (self._lado(i["sda"]) == lado) + (lado == "izq")  # un carril por linea y uno para VDD del dispositivo
+                c += 2 * ((self._lado(i["n"]) == lado) + (self._lado(i["sda"]) == lado)) + (lado == "izq")  # dos carriles por linea (sitio para el rotulo) y uno para VDD
             return c
         ext = {}
         for l in ("izq", "der"):
@@ -206,7 +206,7 @@ class Montaje:
                 for tag, n in (("scl", i["n"]), ("sda", i["sda"])):
                     if self._lado(n) == l:
                         ctx["lane"][(id(i), tag)] = base + sg[l] * CARRIL * k
-                        k += 1
+                        k += 2
                 if l == "izq":
                     ctx["lane"][(id(i), "vdd")] = base + sg[l] * CARRIL * k
                     k += 1
@@ -263,7 +263,10 @@ class Montaje:
         h.cable([(x0, y), (xl - s * 36, y)], C_OUT)
         h.cable([(xl + s * 26, y), (x_fin, y), (x_fin, ctx["bus_abajo"])], C_GND)
         h.nodo(x_fin, ctx["bus_abajo"], C_GND)
-        P.resistencia(h, xr, y, it["v"], etq_pos="abajo")
+        ocupadas = [ctx["Y"][p] - y for i in self.items for p, _, _ in self._pines_de(i) if self._lado(p) == l]
+        abajo = any(0 < d <= 30 for d in ocupadas)
+        arriba = any(-30 <= d < 0 for d in ocupadas)
+        P.resistencia(h, xr, y, it["v"], etq_pos="arriba" if abajo and not arriba else "abajo")
         P.led(h, xl, y, "LED", espejo=(s > 0))
         if it["sonda"]:
             h.nodo(xj, y, C_OUT)

@@ -12,6 +12,7 @@ ETIQUETA = {"330": "330 Ω", "220": "220 Ω", "1k": "1 kΩ", "10k": "10 kΩ", "4
 def resistencia(h, x, y, valor, vertical=False, etq=True, etq_pos=None):
     """Resistencia de carbon con su codigo de colores, centrada en (x, y). 68 px de largo con patas.
     etq_pos: «arriba»/«abajo» (horizontal) o «izq»/«der» (vertical); por defecto arriba o derecha."""
+    inicio = len(h.o)
     h.add(f'<g transform="translate({x:.1f} {y:.1f}) rotate({90 if vertical else 0})">')
     h.add('<line x1="-34" y1="0" x2="34" y2="0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>')
     h.add('<rect x="-22" y="-8" width="44" height="16" rx="7" fill="#e8d5a8" stroke="#a8884a" stroke-width="1"/>')
@@ -19,6 +20,9 @@ def resistencia(h, x, y, valor, vertical=False, etq=True, etq_pos=None):
         bx = -15 + i * 9 + (4 if i == 3 else 0)
         h.add(f'<rect x="{bx}" y="-8" width="4" height="16" fill="{BANDAS[b]}"/>')
     h.add("</g>")
+    # a la capa superior: un cable dibujado despues no la tapa
+    h.rotulos += h.o[inicio:]
+    del h.o[inicio:]
     if etq:
         if vertical:
             izq = etq_pos == "izq"

@@ -122,6 +122,7 @@ class Generacion(unittest.TestCase):
                 svg = f.read()
             panel = svg[svg.index("<g transform"):svg.index("</g>\n<rect")]
             self.assertGreater(panel.index(">4,7 kΩ<"), panel.rindex("<polyline"))
+            self.assertGreater(panel.index('fill="#e8d5a8"'), panel.rindex("<polyline"))   # cuerpo de la resistencia
             ancho = int(xml.dom.minidom.parse(ruta).documentElement.getAttribute("width"))
             for n in xml.dom.minidom.parse(ruta).getElementsByTagName("text"):
                 if n.firstChild.data.startswith("SCL del"):
