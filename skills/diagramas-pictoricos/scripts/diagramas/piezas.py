@@ -12,6 +12,7 @@ ETIQUETA = {"330": "330 Ω", "220": "220 Ω", "1k": "1 kΩ", "10k": "10 kΩ", "4
 def resistencia(h, x, y, valor, vertical=False, etq=True, etq_pos=None):
     """Resistencia de carbon con su codigo de colores, centrada en (x, y). 68 px de largo con patas.
     etq_pos: «arriba»/«abajo» (horizontal) o «izq»/«der» (vertical); por defecto arriba o derecha."""
+    inicio = len(h.o)
     h.add(f'<g transform="translate({x:.1f} {y:.1f}) rotate({90 if vertical else 0})">')
     h.add('<line x1="-34" y1="0" x2="34" y2="0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>')
     h.add('<rect x="-22" y="-8" width="44" height="16" rx="7" fill="#e8d5a8" stroke="#a8884a" stroke-width="1"/>')
@@ -19,12 +20,15 @@ def resistencia(h, x, y, valor, vertical=False, etq=True, etq_pos=None):
         bx = -15 + i * 9 + (4 if i == 3 else 0)
         h.add(f'<rect x="{bx}" y="-8" width="4" height="16" fill="{BANDAS[b]}"/>')
     h.add("</g>")
+    # a la capa superior: un cable dibujado despues no la tapa
+    h.rotulos += h.o[inicio:]
+    del h.o[inicio:]
     if etq:
         if vertical:
             izq = etq_pos == "izq"
-            h.txt(x + (-14 if izq else 14), y + 4, ETIQUETA[valor], 12, MUTE, "end" if izq else "start")
+            h.rotulo(x + (-14 if izq else 14), y + 4, ETIQUETA[valor], 12, MUTE, "end" if izq else "start")
         else:
-            h.txt(x, y + (24 if etq_pos == "abajo" else -16), ETIQUETA[valor], 12, MUTE, "middle")
+            h.rotulo(x, y + (24 if etq_pos == "abajo" else -16), ETIQUETA[valor], 12, MUTE, "middle")
 
 
 def led(h, x, y, etq="LED", espejo=False):
@@ -189,5 +193,42 @@ def caja_i2c(h, x, y, ancho, nombre, direccion):
         h.rect(px + (6 if lado < 0 else -42), py - 8, 36, 16, color, "none", 0, 8)
         h.txt(px + (24 if lado < 0 else -24), py + 4, txt, 10, "#fff", "middle", "bold")
         out[k] = (px, py)
-    h.txt(x + ancho / 2, y + alto - 8, "A0, A1, A2 y las P0-P7 según la prueba", 8.5, "#bfdbfe", "middle")
+    if nombre.upper().startswith("PCF857"):
+        h.txt(x + ancho / 2, y + alto - 8, "A0, A1, A2 y las P0-P7 según la prueba", 8.5, "#bfdbfe", "middle")
     return out
+
+
+OLED_ANCHO, OLED_ALTO = 250, 240
+
+
+def modulo_oled(h, x, y, nombre, direccion):
+    """Modulo OLED I2C de 4 patas visto de frente: cabecera ARRIBA en el orden GND VCC SCL SDA (confirmar en la serigrafia: hay modulos
+    con VCC y GND intercambiados). x,y = esquina superior izquierda. Devuelve {'gnd': (x, y), 'vdd': ..., 'scl': ..., 'sda': ...}."""
+    w, alto = OLED_ANCHO, OLED_ALTO
+    cx = x + w / 2
+    h.rect(x, y, w, alto, "url(#pcb)", "#172554", 1.5, 8)
+    for ax, ay in ((x + 18, y + 18), (x + w - 18, y + 18), (x + 18, y + alto - 18), (x + w - 18, y + alto - 18)):
+        h.circ(ax, ay, 11, "#d1d5db")
+        h.circ(ax, ay, 6.5, "#fff")
+    out = {}
+    for i, (k, etq) in enumerate((("gnd", "GND"), ("vdd", "VCC"), ("scl", "SCL"), ("sda", "SDA"))):
+        px, py = cx - 48 + 32 * i, y + 16
+        if k == "gnd":
+            h.rect(px - 8, py - 8, 16, 16, "#d1d5db", "none", 0, 1.5)   # pata 1: pad cuadrado
+        else:
+            h.circ(px, py, 8, "#d1d5db")
+        h.circ(px, py, 3.8, "#fff")
+        h.txt(px, y + 38, etq, 11, "#fff", "middle", "bold")
+        out[k] = (px, py)
+    h.rect(x + 10, y + 48, w - 20, 146, "#111114", "#fff", 1.5, 2)      # vidrio
+    h.rect(x + 28, y + 62, w - 56, 98, "#1c1b1f", "none", 0, 1)         # zona activa
+    h.txt(cx, y + 108, nombre, 12, "#e5e7eb", "middle", "bold")
+    h.txt(cx, y + 126, direccion, 11, "#94a3b8", "middle")
+    h.rect(cx - 52, y + 176, 104, 30, "#26262a", "none", 0, 5)          # flex
+    h.rect(cx - 40, y + 206, 80, 24, "#facc15", "none", 0, 1)
+    h.rect(cx - 32, y + 206, 64, 28, "#111114", "none", 0, 1)
+    return out
+
+
+def es_oled(nombre):
+    return any(t in nombre.upper() for t in ("OLED", "SSD1306", "SSD1309", "SH1106"))

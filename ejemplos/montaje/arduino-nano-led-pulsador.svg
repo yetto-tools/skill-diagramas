@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 740" width="1380" height="740" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1405 740" width="1405" height="740" role="img" aria-labelledby="t d">
 <title id="t">LED y pulsador en el Arduino Nano</title><desc id="d">Nano · LED en D9 (con resistencia) y pulsador en D4 · alimentado por USB</desc>
 <defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#f1f5f9"/>
@@ -178,21 +178,10 @@
 <text x="444.0" y="323.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >D4</text>
 <polyline points="483.0,385.0 713.0,385.0 713.0,572.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="483.0,385.0 713.0,385.0 713.0,572.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="713.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
 <polyline points="483.0,209.0 591.0,209.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="483.0,209.0 591.0,209.0" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="653.0,209.0 677.0,209.0 677.0,572.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="653.0,209.0 677.0,209.0 677.0,572.0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="677.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
-<g transform="translate(557.0 209.0) rotate(0)">
-<line x1="-34" y1="0" x2="34" y2="0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-<rect x="-22" y="-8" width="44" height="16" rx="7" fill="#e8d5a8" stroke="#a8884a" stroke-width="1"/>
-<rect x="-15" y="-8" width="4" height="16" fill="#f97316"/>
-<rect x="-6" y="-8" width="4" height="16" fill="#f97316"/>
-<rect x="3" y="-8" width="4" height="16" fill="#7c4a21"/>
-<rect x="16" y="-8" width="4" height="16" fill="#c9a227"/>
-</g>
-<text x="557.0" y="233.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω</text>
 <line x1="653.0" y1="209.0" x2="635.0" y2="209.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <line x1="619.0" y1="209.0" x2="591.0" y2="209.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <path d="M640.0,194.0 a15,15 0 1 0 0,30 z" fill="#b91c1c"/>
@@ -213,29 +202,40 @@
 <line x1="585.0" y1="309.0" x2="579.1" y2="309.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <line x1="585.0" y1="329.0" x2="579.1" y2="329.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <text x="563.0" y="351.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" ></text>
-<circle cx="677.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
 <text x="563.0" y="281.0" font-size="11" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
 <text x="563.0" y="293.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
+<circle cx="713.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
+<circle cx="677.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
+<g transform="translate(557.0 209.0) rotate(0)">
+<line x1="-34" y1="0" x2="34" y2="0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<rect x="-22" y="-8" width="44" height="16" rx="7" fill="#e8d5a8" stroke="#a8884a" stroke-width="1"/>
+<rect x="-15" y="-8" width="4" height="16" fill="#f97316"/>
+<rect x="-6" y="-8" width="4" height="16" fill="#f97316"/>
+<rect x="3" y="-8" width="4" height="16" fill="#7c4a21"/>
+<rect x="16" y="-8" width="4" height="16" fill="#c9a227"/>
+</g>
+<text x="557.0" y="233.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">330 Ω</text>
+<circle cx="677.0" cy="572.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
 <text x="34.0" y="624.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. USB arriba.</text></g>
-<rect x="910.0" y="84.0" width="446.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<rect x="910.0" y="84.0" width="471.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
 <text x="922.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pata</text>
 <text x="1002.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Qué es</text>
-<text x="1150.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
+<text x="1161.2" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
 <text x="922.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
 <text x="1002.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
-<text x="1150.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
+<text x="1161.2" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
 <text x="922.0" y="148.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >D9</text>
 <text x="1002.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >D9 (salida)</text>
-<text x="1150.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
+<text x="1161.2" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
 <text x="922.0" y="172.0" font-size="12.5" fill="#0891b2" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >D4</text>
 <text x="1002.0" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >D4 (entrada)</text>
-<text x="1150.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
+<text x="1161.2" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
 <text x="914.0" y="208.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Para armarlo</text>
 <text x="914.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >1. Alimenta la placa por su mini-USB.</text>
 <text x="914.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en D9 con 330 Ω: ánodo (pata larga) hacia la resistencia, cátodo a</text>
 <text x="930.0" y="280.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND.</text>
-<text x="914.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre D4 y GND, con la pull-up interna activada en tu</text>
-<text x="930.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >programa (INPUT_PULLUP).</text>
+<text x="914.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre D4 y GND, con la pull-up interna activada en tu programa</text>
+<text x="930.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >(INPUT_PULLUP).</text>
 <text x="914.0" y="350.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >4. El pulsador pulsado lee LOW; sin pulsar, HIGH.</text>
 <text x="914.0" y="390.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Máximo 20 mA por pin: la resistencia de 330 Ω lo respeta.</text>
 <text x="914.0" y="414.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Diagrama de montaje propuesto, no una fotografía: todavía sin armar ni</text>

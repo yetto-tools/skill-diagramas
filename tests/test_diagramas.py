@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(RAIZ, "skills", "diagramas-pictoricos", "scripts
 
 from diagramas import datos as D  # noqa: E402
 from diagramas import ejemplos, pinout  # noqa: E402
+from diagramas.montaje import Montaje  # noqa: E402
 
 
 class Datos(unittest.TestCase):
@@ -101,6 +102,31 @@ class Generacion(unittest.TestCase):
             for r in rutas:
                 texto = self._xml(r)
                 self.assertIn("sin armar ni medir", texto)           # honestidad: son propuestas
+
+    def _i2c(self, nombre, carpeta, valor="4k7"):
+        m = Montaje("i2c", D.cargar("pic16f887"), "I2C", "prueba")
+        m.i2c(18, 23, nombre, "0x3C", valor)
+        return m.guardar(carpeta)
+
+    def test_i2c_oled_y_pcf8574(self):
+        with tempfile.TemporaryDirectory() as t:
+            oled = self._xml(self._i2c("OLED SSD1306", t))
+            self.assertIn("GND VCC SCL SDA", oled)                    # cabecera del modulo, en ese orden
+            self.assertNotIn("P0-P7", oled)
+            self.assertIn("P0-P7", self._xml(self._i2c("PCF8574", t)))
+
+    def test_rotulos_encima_de_los_cables_y_tabla_dentro_de_la_pagina(self):
+        with tempfile.TemporaryDirectory() as t:
+            ruta = self._i2c("Sensor con un nombre bastante largo", t)
+            with open(ruta, encoding="utf-8") as f:
+                svg = f.read()
+            panel = svg[svg.index("<g transform"):svg.index("</g>\n<rect")]
+            self.assertGreater(panel.index(">4,7 kΩ<"), panel.rindex("<polyline"))
+            self.assertGreater(panel.index('fill="#e8d5a8"'), panel.rindex("<polyline"))   # cuerpo de la resistencia
+            ancho = int(xml.dom.minidom.parse(ruta).documentElement.getAttribute("width"))
+            for n in xml.dom.minidom.parse(ruta).getElementsByTagName("text"):
+                if n.firstChild.data.startswith("SCL del"):
+                    self.assertLess(float(n.getAttribute("x")) + 6 * len(n.firstChild.data), ancho)
 
 
 if __name__ == "__main__":

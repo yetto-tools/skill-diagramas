@@ -15,12 +15,22 @@ class Hoja:
 
     def __init__(self, ancho, alto, titulo, descr):
         self.w, self.h, self.titulo, self.descr, self.o = ancho, alto, titulo, descr, []
+        self.rotulos = []   # capa superior (resistencias, sus textos y nodos): se pinta encima de los cables
 
     def add(self, s):
         self.o.append(s)
 
     def txt(self, x, y, s, tam=13, color=TXT, ancla="start", peso="normal", fam=FONT, extra=""):
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{tam}" fill="{color}" text-anchor="{ancla}" font-weight="{peso}" {fam} {extra}>{escape(str(s))}</text>')
+
+    def rotulo(self, x, y, s, tam=12, color=MUTE, ancla="middle"):
+        """Texto con halo blanco que se pinta al final (ver volcar_rotulos): un cable posterior no lo tapa."""
+        self.txt(x, y, s, tam, color, ancla, extra='stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"')
+        self.rotulos.append(self.o.pop())
+
+    def volcar_rotulos(self):
+        self.o += self.rotulos
+        self.rotulos = []
 
     def rect(self, x, y, w, h, fill="#fff", stroke=LINEA, sw=1, rx=6, extra=""):
         self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>')
@@ -39,6 +49,7 @@ class Hoja:
 
     def nodo(self, x, y, color):
         self.circ(x, y, 4.5, color, "#fff", 1.5)
+        self.rotulos.append(self.o.pop())   # capa superior: la pata de una resistencia no tapa la union
 
     def svg(self, fondo="#f1f5f9"):
         defs = ('<defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>'
