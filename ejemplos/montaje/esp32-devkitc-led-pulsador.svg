@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 760" width="1380" height="760" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1405 760" width="1405" height="760" role="img" aria-labelledby="t d">
 <title id="t">LED y pulsador en el ESP32-DevKitC V4</title><desc id="d">J3: LED en IO22 y pulsador en IO19 · alimentado por USB</desc>
 <defs><radialGradient id="led" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset="0.45" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#f1f5f9"/>
@@ -214,7 +214,6 @@
 <rect x="3" y="-8" width="4" height="16" fill="#7c4a21"/>
 <rect x="16" y="-8" width="4" height="16" fill="#c9a227"/>
 </g>
-<text x="267.0" y="497.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω</text>
 <line x1="171.0" y1="473.0" x2="189.0" y2="473.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <line x1="205.0" y1="473.0" x2="233.0" y2="473.0" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
 <path d="M184.0,458.0 a15,15 0 1 1 0,30 z" fill="#b91c1c"/>
@@ -238,28 +237,29 @@
 <circle cx="147.0" cy="592.0" r="4.5" fill="#1f2937" stroke="#fff" stroke-width="1.5"/>
 <text x="261.0" y="325.0" font-size="11" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pulsador</text>
 <text x="261.0" y="337.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pull-up interna</text>
+<text x="267.0" y="497.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">330 Ω</text>
 <text x="34.0" y="644.0" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Vista desde arriba. USB arriba.</text></g>
-<rect x="910.0" y="84.0" width="446.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<rect x="910.0" y="84.0" width="471.0" height="102.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
 <text x="922.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Pata</text>
 <text x="1002.0" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Qué es</text>
-<text x="1150.7" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
+<text x="1161.2" y="104.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >A dónde va</text>
 <text x="922.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >GND</text>
 <text x="1002.0" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >GND</text>
-<text x="1150.7" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
+<text x="1161.2" y="124.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >riel oscuro (GND)</text>
 <text x="922.0" y="148.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO22</text>
 <text x="1002.0" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO22 (salida)</text>
-<text x="1150.7" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
+<text x="1161.2" y="148.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >330 Ω → LED → GND</text>
 <text x="922.0" y="172.0" font-size="12.5" fill="#0891b2" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" >IO19</text>
 <text x="1002.0" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >IO19 (entrada)</text>
-<text x="1150.7" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
+<text x="1161.2" y="172.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >pulsador a GND (pull-up interna)</text>
 <text x="914.0" y="208.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Para armarlo</text>
 <text x="914.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >1. Alimenta la placa por su micro-USB.</text>
-<text x="914.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en IO22 (J3 pin 3) con 330 Ω: ánodo (pata larga) hacia la</text>
-<text x="930.0" y="280.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >resistencia, cátodo a GND (J3 pin 1).</text>
-<text x="914.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre IO19 (J3 pin 8) y GND, con la pull-up interna activada</text>
-<text x="930.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >en tu programa.</text>
-<text x="914.0" y="350.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >4. Evita IO0, IO2, IO12 e IO15 para esto (pines de arranque) y no uses</text>
-<text x="930.0" y="368.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >D0-D3, CMD ni CLK (flash).</text>
+<text x="914.0" y="262.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >2. LED en IO22 (J3 pin 3) con 330 Ω: ánodo (pata larga) hacia la resistencia,</text>
+<text x="930.0" y="280.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >cátodo a GND (J3 pin 1).</text>
+<text x="914.0" y="306.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >3. Pulsador entre IO19 (J3 pin 8) y GND, con la pull-up interna activada en</text>
+<text x="930.0" y="324.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >tu programa.</text>
+<text x="914.0" y="350.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >4. Evita IO0, IO2, IO12 e IO15 para esto (pines de arranque) y no uses D0-D3,</text>
+<text x="930.0" y="368.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >CMD ni CLK (flash).</text>
 <text x="914.0" y="408.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Los GPIO del ESP32 son de 3,3 V y NO toleran 5 V.</text>
 <text x="914.0" y="432.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >⚠ Diagrama de montaje propuesto, no una fotografía: todavía sin armar ni</text>
 <text x="914.0" y="450.0" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal" font-family="Segoe UI, Helvetica, Arial, sans-serif" >   medir. Los valores de los componentes son típicos.</text>

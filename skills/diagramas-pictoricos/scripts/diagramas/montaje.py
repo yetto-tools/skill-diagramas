@@ -174,8 +174,8 @@ class Montaje:
                 bajo = max(bajo, (g["y"][it["n"]] + yrx) / 2 - 33 + it.get("dy", 0) + 22 * 4 + 28 + 14)
         y_i2c = None
         if i2cs:
-            y_i2c = g["bottom"] + 70
-            bajo = max(bajo, y_i2c + 112)
+            y_i2c = g["bottom"] + 80
+            bajo = max(bajo, y_i2c + max(P.OLED_ALTO if P.es_oled(i["nombre"]) else 112 for i in i2cs))
         bus_abajo = bajo + 46
         alto_diag = bus_abajo + 60
         # ---- hoja real
@@ -226,6 +226,7 @@ class Montaje:
             h.nodo(xc, BUS_ARRIBA, C_VDD)
             h.nodo(xc, bus_abajo, C_GND)
             P.condensador(h, xc, ym, "100 nF")
+        h.volcar_rotulos()
         h.txt(34, alto_diag - 8, "Vista desde arriba. " + ("Muesca y punto amarillo = pin 1 (arriba a la izquierda)." if d["tipo"] == "dip" else "USB " + d["dibujo"]["usb"] + "."), 11.5, MUTE)
         return h, ancho, alto_diag
 
@@ -391,15 +392,24 @@ class Montaje:
 
     def _dib_i2c(self, h, it, ctx):
         Y, xo, sg, g, cx = ctx["Y"], ctx["xo"], ctx["sg"], ctx["g"], ctx["cx"]
-        ancho_caja = 340
         yb = ctx["y_i2c"]
-        pat = P.caja_i2c(h, cx - ancho_caja / 2, yb, ancho_caja, it["nombre"], it["dir"])
+        oled = P.es_oled(it["nombre"])
+        if oled:
+            # los cables llegan por arriba; el nivel mas bajo es el de la pata mas a la izquierda, asi no se cruzan entre si
+            pat = P.modulo_oled(h, cx - P.OLED_ANCHO / 2, yb, it["nombre"], it["dir"])
+            niveles = {"gnd": yb - 10, "vdd": yb - 24, "scl": yb - 38, "sda": yb - 38}
+        else:
+            pat = P.caja_i2c(h, cx - 170, yb, 340, it["nombre"], it["dir"])
         for tag, n, color in (("scl", it["n"], C_SIG), ("sda", it["sda"], C_TX)):
             l = self._lado(n)
             s, x0, y = sg[l], xo[l], Y[n]
             xl = ctx["lane"][(id(it), tag)]
             px, py = pat[tag]
-            h.cable([(x0, y), (xl, y), (xl, py), (px, py)], color)
+            if oled:
+                h.cable([(x0, y), (xl, y), (xl, niveles[tag]), (px, niveles[tag]), (px, py)], color)
+                h.nodo(px, py, color)
+            else:
+                h.cable([(x0, y), (xl, y), (xl, py), (px, py)], color)
             # pull-up a VDD: sube desde el carril
             P.resistencia(h, xl, min(y - 48, y - 48), it["v"], True, etq_pos="izq" if s < 0 else "der")
             h.cable([(xl, y), (xl, BUS_ARRIBA)], C_RESET, 3)
@@ -408,11 +418,20 @@ class Montaje:
         # VDD y GND del dispositivo
         xv = ctx["lane"][(id(it), "vdd")]
         px, py = pat["vdd"]
-        h.cable([(px, py), (xv, py), (xv, BUS_ARRIBA)], C_VDD)
+        if oled:
+            h.cable([(px, py), (px, niveles["vdd"]), (xv, niveles["vdd"]), (xv, BUS_ARRIBA)], C_VDD)
+            h.nodo(px, py, C_VDD)
+        else:
+            h.cable([(px, py), (xv, py), (xv, BUS_ARRIBA)], C_VDD)
         h.nodo(xv, BUS_ARRIBA, C_VDD)
         px, py = pat["gnd"]
-        xgd = px + 40
-        h.cable([(px, py), (xgd, py), (xgd, ctx["bus_abajo"])], C_GND)
+        if oled:
+            xgd = cx - P.OLED_ANCHO / 2 - 20
+            h.cable([(px, py), (px, niveles["gnd"]), (xgd, niveles["gnd"]), (xgd, ctx["bus_abajo"])], C_GND)
+            h.nodo(px, py, C_GND)
+        else:
+            xgd = px + 40
+            h.cable([(px, py), (xgd, py), (xgd, ctx["bus_abajo"])], C_GND)
         h.nodo(xgd, ctx["bus_abajo"], C_GND)
 
     def _dib_externo(self, h, it, ctx):
@@ -485,7 +504,9 @@ class Montaje:
         h, ancho_d, alto_d = self.dibujar()
         tabla = self._tabla()
         col_x = 24 + ancho_d + 28
-        total = max(ancho_pagina, col_x + 470)
+        # la columna «A dónde va» empieza en 92 + 0,42·(col_w − 92): se ensancha la pagina si su texto mas largo no cabe
+        largo = max([len(f[3]) for f in tabla] + [0])
+        total = max(ancho_pagina, col_x + 470, col_x + 24 + 92 + int((largo * 6.5 + 12) / 0.58))
         col_w = total - col_x - 24
         lineas = []
         for i, p in enumerate(self.pasos, 1):
